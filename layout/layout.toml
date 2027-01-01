@@ -1,0 +1,51 @@
+# Key positions for both halves. Edit this file, then run:  python3 layout/draw.py
+#
+# Values marked GUESS are provisional choices that nobody has confirmed yet.
+# Check them by hand on the printed page.
+
+[spacing]
+# Distance between key centres, in mm.
+# GUESS: 19.05 x 19.05 is standard full-size (MX) spacing.
+# For low-profile Kailh Choc spacing use pitch_x = 18.0, pitch_y = 17.0.
+pitch_x = 19.05
+pitch_y = 19.05
+# Drawn gap between neighbouring keycaps, in mm (visual only). GUESS
+gap = 1.0
+
+[layout]
+# Each key is [column, row, left label, right label].
+# Columns count from the outer (little finger) edge towards the thumbs, and
+# rows count down from the top. Fractions such as 4.5 are allowed.
+# The right half is the mirror image of the left, so each position is set once.
+#
+# GUESS: 6 columns x 3 rows plus 3 thumb keys, 21 keys per half, 42 in total.
+keys = [
+  [0, 0, "Tab",   "Bksp"],
+  [1, 0, "Q",     "P"],
+  [2, 0, "W",     "O"],
+  [3, 0, "E",     "I"],
+  [4, 0, "R",     "U"],
+  [5, 0, "T",     "Y"],
+
+  [0, 1, "Ctrl",  "'"],
+  [1, 1, "A",     ";"],
+  [2, 1, "S",     "L"],
+  [3, 1, "D",     "K"],
+  [4, 1, "F",     "J"],
+  [5, 1, "G",     "H"],
+
+  [0, 2, "Shift", "Shift"],
+  [1, 2, "Z",     "/"],
+  [2, 2, "X",     "."],
+  [3, 2, "C",     ","],
+  [4, 2, "V",     "M"],
+  [5, 2, "B",     "N"],
+
+  # Thumb keys. GUESS: on the same grid, under the three columns nearest the
+  # centre, all the same size as the other keys.
+  [3, 3, "Cmd",   "Alt"],
+  [4, 3, "Lower", "Raise"],
+  [5, 3, "Space", "Enter"],
+]
+# Resting positions, shaded on the print (left labels).
+home = ["A", "S", "D", "F", "Space"]
