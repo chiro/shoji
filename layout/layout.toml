@@ -5,8 +5,7 @@
 
 [spacing]
 # Distance between key centres, in mm.
-# GUESS: 19.05 x 19.05 is standard full-size (MX) spacing.
-# For low-profile Kailh Choc spacing use pitch_x = 18.0, pitch_y = 17.0.
+# 19.05 x 19.05 is the standard spacing for the chosen full-height MX switches.
 pitch_x = 19.05
 pitch_y = 19.05
 # Drawn gap between neighbouring keycaps, in mm (visual only). GUESS
@@ -18,7 +17,7 @@ gap = 1.0
 # rows count down from the top. Fractions such as 4.5 are allowed.
 # The right half is the mirror image of the left, so each position is set once.
 #
-# GUESS: 6 columns x 3 rows plus 3 thumb keys, 21 keys per half, 42 in total.
+# 42 keys in total (chosen): 6 columns x 3 rows plus 3 thumb keys per half.
 keys = [
   [0, 0, "Tab",   "Bksp"],
   [1, 0, "Q",     "P"],
