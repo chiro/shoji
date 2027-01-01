@@ -1,0 +1,1131 @@
+(kicad_sch (version 20250114) (generator "shoji") (uuid "017456c0-3739-52d3-8373-975fc565cde9") (paper "A3")
+(title_block (title "shoji right half") (rev "0.1") (comment 1 "First draft, not reviewed"))
+(lib_symbols
+(symbol "Switch:SW_Push"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "SW"
+			(at 1.27 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SW_Push"
+			(at 0 -1.524 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Push button switch, generic, two pins"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "switch normally-open pushbutton push-button"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "SW_Push_0_1"
+			(circle
+				(center -2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 1.27) (xy 0 3.048)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(circle
+				(center 2.032 0)
+				(radius 0.508)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 1.27) (xy -2.54 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(pin passive line
+				(at -5.08 0 0)
+				(length 2.54)
+				(name "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:D"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 1.016)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "D"
+			(at 0 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "D"
+			(at 0 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Device" "D"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "diode"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "D_0_1"
+			(polyline
+				(pts
+					(xy -1.27 1.27) (xy -1.27 -1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 1.27 0) (xy -1.27 0)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "D_1_1"
+			(pin passive line
+				(at -3.81 0 0)
+				(length 2.54)
+				(name "K"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 3.81 0 180)
+				(length 2.54)
+				(name "A"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:R"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "R"
+			(at 2.032 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "R"
+			(at 0 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "R res resistor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "R_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "R_0_1"
+			(rectangle
+				(start -1.016 -2.54)
+				(end 1.016 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "R_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Connector_Audio:AudioJack4"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "J"
+			(at 0 8.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AudioJack4"
+			(at 0 6.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Audio Jack, 4 Poles (TRRS)"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "audio jack receptacle stereo headphones TRRS connector"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "Jack*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "AudioJack4_0_1"
+			(rectangle
+				(start -6.35 -5.08)
+				(end -7.62 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type outline)
+				)
+			)
+			(polyline
+				(pts
+					(xy -5.715 -5.08) (xy -5.08 -5.715) (xy -4.445 -5.08) (xy -4.445 2.54) (xy 2.54 2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -1.905 -5.08) (xy -1.27 -5.715) (xy -0.635 -5.08) (xy -0.635 -2.54) (xy 2.54 -2.54)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 -5.08) (xy 0.635 -5.715) (xy 1.27 -5.08) (xy 2.54 -5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(rectangle
+				(start 2.54 3.81)
+				(end -6.35 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(polyline
+				(pts
+					(xy 2.54 0) (xy -2.54 0) (xy -2.54 -5.08) (xy -3.175 -5.715) (xy -3.81 -5.08)
+				)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "AudioJack4_1_1"
+			(pin passive line
+				(at 5.08 2.54 180)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "S"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 0 180)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "R2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -2.54 180)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "R1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 5.08 -5.08 180)
+				(length 2.54)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "T"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "power:PWR_FLAG"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Mechanical:MountingHole"
+		(pin_names
+			(offset 1.016)
+		)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(property "Reference" "H"
+			(at 0 5.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole"
+			(at 0 3.175 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Mounting Hole without connection"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "mounting hole"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "MountingHole*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "MountingHole_0_1"
+			(circle
+				(center 0 0)
+				(radius 1.27)
+				(stroke
+					(width 1.27)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "shoji:KB2040" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
+  (property "Reference" "U" (at 0 17.78 0) (effects (font (size 1.27 1.27))))
+  (property "Value" "KB2040" (at 0 -17.78 0) (effects (font (size 1.27 1.27))))
+  (property "Footprint" "shoji:ProMicro_RP2040" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Datasheet" "https://learn.adafruit.com/adafruit-kb2040" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Description" "Adafruit KB2040, RP2040 board in the Pro Micro footprint" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (symbol "KB2040_0_1" (rectangle (start -12.7 16.51) (end 12.7 -16.51)
+    (stroke (width 0.254) (type default)) (fill (type background))))
+  (symbol "KB2040_1_1" (pin bidirectional line (at -15.24 13.97 0) (length 2.54) (name "GP0" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 11.43 0) (length 2.54) (name "GP1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin power_in line (at -15.24 8.89 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin power_in line (at -15.24 6.35 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 3.81 0) (length 2.54) (name "GP2" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 1.27 0) (length 2.54) (name "GP3" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 -1.27 0) (length 2.54) (name "GP4" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 -3.81 0) (length 2.54) (name "GP5" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 -6.35 0) (length 2.54) (name "GP6" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 -8.89 0) (length 2.54) (name "GP7" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 -11.43 0) (length 2.54) (name "GP8" (effects (font (size 1.27 1.27)))) (number "11" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at -15.24 -13.97 0) (length 2.54) (name "GP9" (effects (font (size 1.27 1.27)))) (number "12" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -13.97 180) (length 2.54) (name "GP10" (effects (font (size 1.27 1.27)))) (number "13" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -11.43 180) (length 2.54) (name "GP19" (effects (font (size 1.27 1.27)))) (number "14" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -8.89 180) (length 2.54) (name "GP20" (effects (font (size 1.27 1.27)))) (number "15" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -6.35 180) (length 2.54) (name "GP18" (effects (font (size 1.27 1.27)))) (number "16" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -3.81 180) (length 2.54) (name "GP26" (effects (font (size 1.27 1.27)))) (number "17" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 -1.27 180) (length 2.54) (name "GP27" (effects (font (size 1.27 1.27)))) (number "18" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 1.27 180) (length 2.54) (name "GP28" (effects (font (size 1.27 1.27)))) (number "19" (effects (font (size 1.27 1.27))))) (pin bidirectional line (at 15.24 3.81 180) (length 2.54) (name "GP29" (effects (font (size 1.27 1.27)))) (number "20" (effects (font (size 1.27 1.27))))) (pin power_out line (at 15.24 6.35 180) (length 2.54) (name "3V3" (effects (font (size 1.27 1.27)))) (number "21" (effects (font (size 1.27 1.27))))) (pin input line (at 15.24 8.89 180) (length 2.54) (name "RST" (effects (font (size 1.27 1.27)))) (number "22" (effects (font (size 1.27 1.27))))) (pin power_in line (at 15.24 11.43 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "23" (effects (font (size 1.27 1.27))))) (pin passive line (at 15.24 13.97 180) (length 2.54) (name "RAW" (effects (font (size 1.27 1.27)))) (number "24" (effects (font (size 1.27 1.27))))))))
+(text "shoji, right half: key matrix (diodes conduct from column to row)" (exclude_from_sim no) (at 30.48 27.94 0) (effects (font (size 2.5 2.5)) (justify left bottom)) (uuid "dd8448dd-64e5-5c5d-b320-c5ea196e02cf"))
+(symbol (lib_id "Switch:SW_Push") (at 55.88 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6730954e-8229-5c61-819f-339eb81cfe28")
+(property "Reference" "SW1" (at 55.88 45.72 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 55.88 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 55.88 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 55.88 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "87d55ac4-4e88-5967-ae7c-f4945756d121"))(pin "2" (uuid "858a28b4-5ecc-5645-a7d1-6ac293b4a9fd"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW1") (unit 1)))))
+(symbol (lib_id "Device:D") (at 60.96 54.61 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9b13395e-13f0-5166-aeae-704b55781daf")
+(property "Reference" "D1" (at 64.77 53.34 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 67.31 55.88 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 60.96 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 60.96 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "c8bd051c-a633-56ea-b38a-9a5e70451dd4"))(pin "2" (uuid "d6e19641-5196-56f7-b6a6-f1406b89c6b8"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D1") (unit 1)))))
+(text "Bksp  r1c1" (exclude_from_sim no) (at 51.70 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "023e7b05-6e30-5915-a60a-827442ed3191"))
+(symbol (lib_id "Switch:SW_Push") (at 86.36 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a4c54b16-0fb5-5493-bd22-856656f3cada")
+(property "Reference" "SW2" (at 86.36 45.72 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 86.36 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 86.36 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 86.36 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "bdea2d4f-26a9-579c-bdc6-e641179ea899"))(pin "2" (uuid "ed40fb91-14be-5419-a59a-b4a5b0d54e5e"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW2") (unit 1)))))
+(symbol (lib_id "Device:D") (at 91.44 54.61 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cfeb9936-9c01-579c-9b6e-e39880cf04ac")
+(property "Reference" "D2" (at 95.25 53.34 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 97.79 55.88 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 91.44 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 91.44 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "7d944a47-6591-54f6-aa03-7682b68cf5bf"))(pin "2" (uuid "fb3bab6a-ec3f-5567-a274-609e18021f7b"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D2") (unit 1)))))
+(text "P  r1c2" (exclude_from_sim no) (at 82.18 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f2e5730c-5ba1-58a7-a2cb-8474519bc238"))
+(symbol (lib_id "Switch:SW_Push") (at 116.84 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a055b660-236b-5efc-9ed7-c967c5048fea")
+(property "Reference" "SW3" (at 116.84 45.72 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 116.84 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 116.84 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 116.84 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "3f2669d4-cfc6-5041-a6cf-05e739f533dc"))(pin "2" (uuid "c1bc8f2a-eb19-5d1e-a085-aa3481397396"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW3") (unit 1)))))
+(symbol (lib_id "Device:D") (at 121.92 54.61 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e2538fd6-fda0-5cdb-8539-5ee4cb3bc0eb")
+(property "Reference" "D3" (at 125.73 53.34 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 128.27 55.88 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 121.92 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 121.92 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "a3c5fb4d-b048-5514-bf6d-62f90129e8a3"))(pin "2" (uuid "88ae34f0-c8db-57bf-94e6-5bcf13a5346e"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D3") (unit 1)))))
+(text "O  r1c3" (exclude_from_sim no) (at 112.66 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fc6b7924-11fa-52ee-9561-19290cd0c69c"))
+(symbol (lib_id "Switch:SW_Push") (at 147.32 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5c33949e-6fcc-5e33-af34-70691f2a5f4b")
+(property "Reference" "SW4" (at 147.32 45.72 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 147.32 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 147.32 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 147.32 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "ed431f53-4a88-59d8-b99c-de5715fc1dec"))(pin "2" (uuid "4d4c2bf3-f3c8-5854-aae2-a3d51af6bf3a"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW4") (unit 1)))))
+(symbol (lib_id "Device:D") (at 152.40 54.61 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e0df2b65-e82e-5baf-a150-4f802f20eca7")
+(property "Reference" "D4" (at 156.21 53.34 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 158.75 55.88 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 152.40 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 152.40 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "ea99a482-715a-5f79-a476-abbb59972874"))(pin "2" (uuid "a33c5de1-567e-5819-99f4-d833bdf8d265"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D4") (unit 1)))))
+(text "I  r1c4" (exclude_from_sim no) (at 143.14 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a0577c12-9c15-5fb3-b5cf-37d469c50f01"))
+(symbol (lib_id "Switch:SW_Push") (at 177.80 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6df8af47-488e-5238-ab57-c5fddd554d6e")
+(property "Reference" "SW5" (at 177.80 45.72 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 177.80 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 177.80 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 177.80 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "f4ef7cd6-d360-56bb-8352-216b2770316f"))(pin "2" (uuid "afb0445b-7e95-50d7-ae2f-3093aab21554"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW5") (unit 1)))))
+(symbol (lib_id "Device:D") (at 182.88 54.61 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d237d6e9-7bab-5744-9f67-aa5e57b99731")
+(property "Reference" "D5" (at 186.69 53.34 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 189.23 55.88 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 182.88 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 182.88 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "e6a37cfe-440b-5bad-ad56-e723a979e37d"))(pin "2" (uuid "fd0a034b-9e99-5160-a18b-b6e4bdd849aa"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D5") (unit 1)))))
+(text "U  r1c5" (exclude_from_sim no) (at 173.62 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6413248d-6065-52d8-8ba2-6fd3c0b89234"))
+(symbol (lib_id "Switch:SW_Push") (at 208.28 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ab768e55-edf7-54df-b0d6-78180a24e295")
+(property "Reference" "SW6" (at 208.28 45.72 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 208.28 53.34 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 208.28 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 208.28 50.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "4aa98266-63d9-5ad3-9118-fd092ff0ffa2"))(pin "2" (uuid "10a20aad-ea74-5133-9a77-6d8ee31250cc"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW6") (unit 1)))))
+(symbol (lib_id "Device:D") (at 213.36 54.61 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f433b6f3-12fc-5f7d-8155-937b617d4926")
+(property "Reference" "D6" (at 217.17 53.34 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 219.71 55.88 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 213.36 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 213.36 54.61 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "c7e2f31f-5849-5571-9b9c-ea2c611a3cfd"))(pin "2" (uuid "c98074ae-5789-53d4-b372-3d5e742211c2"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D6") (unit 1)))))
+(text "Y  r1c6" (exclude_from_sim no) (at 204.10 43.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b29ee786-8475-5cd2-92fa-c33a2e674825"))
+(symbol (lib_id "Switch:SW_Push") (at 55.88 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b9216b33-e164-5f06-a795-8026e7b0fee6")
+(property "Reference" "SW7" (at 55.88 73.66 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 55.88 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 55.88 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 55.88 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "e817ac0b-34ad-5608-922c-66bbfd4e70d3"))(pin "2" (uuid "e666c170-5544-5054-80a0-692059dfe5ce"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW7") (unit 1)))))
+(symbol (lib_id "Device:D") (at 60.96 82.55 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c9e329ed-d84a-5bbf-b3e8-8e097cd55b8c")
+(property "Reference" "D7" (at 64.77 81.28 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 67.31 83.82 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 60.96 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 60.96 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "b5e6a883-1401-5b23-a3a6-2c26bf7121b3"))(pin "2" (uuid "491081d0-2f74-5ebb-9728-5ee56c4bbb7c"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D7") (unit 1)))))
+(text "'  r2c1" (exclude_from_sim no) (at 51.70 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "50874461-e90a-5d4b-92c9-e4a503255fe8"))
+(symbol (lib_id "Switch:SW_Push") (at 86.36 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6ea5f1a3-cc6b-5225-a2c1-c47a521b81b0")
+(property "Reference" "SW8" (at 86.36 73.66 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 86.36 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 86.36 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 86.36 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "63256f58-571e-5596-8d35-41aa1e884def"))(pin "2" (uuid "975543f4-4957-5de0-9d5a-bca3242481e1"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW8") (unit 1)))))
+(symbol (lib_id "Device:D") (at 91.44 82.55 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9dbda820-1faa-5b48-88c0-9538e5a6f93f")
+(property "Reference" "D8" (at 95.25 81.28 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 97.79 83.82 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 91.44 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 91.44 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "aa3831e0-07d9-564f-b52b-3f6195505eee"))(pin "2" (uuid "b58c7c64-919d-575c-9f1e-4a575a3d5ec1"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D8") (unit 1)))))
+(text ";  r2c2" (exclude_from_sim no) (at 82.18 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4bffe197-7498-52f6-88f6-a96105362b6b"))
+(symbol (lib_id "Switch:SW_Push") (at 116.84 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bfac1e83-e24e-50dd-83c5-f8ea8613f824")
+(property "Reference" "SW9" (at 116.84 73.66 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 116.84 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 116.84 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 116.84 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "a0c1507c-67ee-5084-a676-6f7c4855a151"))(pin "2" (uuid "09491be9-a23e-527d-a272-5fb9fd8198e7"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW9") (unit 1)))))
+(symbol (lib_id "Device:D") (at 121.92 82.55 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d686e24d-e706-57a7-aacc-c33859af1b4b")
+(property "Reference" "D9" (at 125.73 81.28 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 128.27 83.82 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 121.92 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 121.92 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "9e130e02-08dc-5ff8-a7b1-a42012eede81"))(pin "2" (uuid "8ac9a27b-44ef-5ab0-abb2-3c614a354369"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D9") (unit 1)))))
+(text "L  r2c3" (exclude_from_sim no) (at 112.66 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bd4de61a-10d6-5138-b419-5b31be1f3cee"))
+(symbol (lib_id "Switch:SW_Push") (at 147.32 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2e2167b6-5f59-53b1-9c60-713ba63e146f")
+(property "Reference" "SW10" (at 147.32 73.66 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 147.32 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 147.32 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 147.32 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "7fd29d00-d7a2-5df2-a9d1-5f32e3927ffd"))(pin "2" (uuid "fb14bdf4-fcdf-5f93-a4a6-32652dfa7e07"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW10") (unit 1)))))
+(symbol (lib_id "Device:D") (at 152.40 82.55 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7e2c21ec-9bd9-59e0-a05f-71243e300a85")
+(property "Reference" "D10" (at 156.21 81.28 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 158.75 83.82 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 152.40 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 152.40 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "d2205416-785b-5ac5-b578-3db2dec5e099"))(pin "2" (uuid "20130be2-b657-5cd5-b6b2-551ee9a8ae5e"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D10") (unit 1)))))
+(text "K  r2c4" (exclude_from_sim no) (at 143.14 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d7028979-f778-5d11-8322-61e4468744ab"))
+(symbol (lib_id "Switch:SW_Push") (at 177.80 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ed7fd309-cb6c-5d3e-b7f8-33b9be1e0f77")
+(property "Reference" "SW11" (at 177.80 73.66 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 177.80 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 177.80 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 177.80 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "d7bd0372-a218-552b-95fa-8ac5e438b399"))(pin "2" (uuid "7c4cb964-d8b3-552a-9574-ba576aaefd69"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW11") (unit 1)))))
+(symbol (lib_id "Device:D") (at 182.88 82.55 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8200de11-8931-50d2-924d-dc64fa18579a")
+(property "Reference" "D11" (at 186.69 81.28 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 189.23 83.82 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 182.88 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 182.88 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "c79f9582-6521-5405-882a-1749df697565"))(pin "2" (uuid "8dde4154-3a89-50e8-ab41-ae86b3dd3d05"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D11") (unit 1)))))
+(text "J  r2c5" (exclude_from_sim no) (at 173.62 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cfa4a7da-59f1-5bfc-a2aa-2e1be55cd248"))
+(symbol (lib_id "Switch:SW_Push") (at 208.28 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4c4148a0-03c3-5a64-ad36-8db394442691")
+(property "Reference" "SW12" (at 208.28 73.66 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 208.28 81.28 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 208.28 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 208.28 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "b9e37453-af01-5587-a7da-16bd66c6bc5d"))(pin "2" (uuid "59d067bb-2db0-579a-b59e-8897b6dc2653"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW12") (unit 1)))))
+(symbol (lib_id "Device:D") (at 213.36 82.55 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "78370f38-b44f-5003-83b0-4620fd118735")
+(property "Reference" "D12" (at 217.17 81.28 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 219.71 83.82 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 213.36 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 213.36 82.55 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "74226dbd-e797-5284-95fe-bc5bc6c17e92"))(pin "2" (uuid "eb3f51d8-2a65-5172-aabd-7237ca7b0c91"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D12") (unit 1)))))
+(text "H  r2c6" (exclude_from_sim no) (at 204.10 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4eda27b5-0fb8-5d2f-9f94-50155fa1bb07"))
+(symbol (lib_id "Switch:SW_Push") (at 55.88 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "12b436f2-4ff0-50a0-9af0-990fed82bcfe")
+(property "Reference" "SW13" (at 55.88 101.60 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 55.88 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 55.88 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 55.88 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "e50c1427-4b2d-50cd-ad6a-51cbcca485e1"))(pin "2" (uuid "990ed707-e9a7-5727-a133-b3250bc029ff"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW13") (unit 1)))))
+(symbol (lib_id "Device:D") (at 60.96 110.49 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "64a3b557-ff5e-5d78-97de-71f3ffc21774")
+(property "Reference" "D13" (at 64.77 109.22 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 67.31 111.76 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 60.96 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 60.96 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "614c698e-a8ab-50f9-97f2-3030e465700b"))(pin "2" (uuid "76436a0d-5262-591d-a57a-f6adba9b89c7"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D13") (unit 1)))))
+(text "Shift  r3c1" (exclude_from_sim no) (at 51.70 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e57aa892-045d-5d48-9f8e-5169b9c6b469"))
+(symbol (lib_id "Switch:SW_Push") (at 86.36 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4719fc68-2bd5-5687-b84f-01162b3f7998")
+(property "Reference" "SW14" (at 86.36 101.60 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 86.36 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 86.36 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 86.36 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "94fbf034-a87c-518b-832b-32f2405d1962"))(pin "2" (uuid "c6b63b1f-a004-5bea-9794-ccbb26cef593"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW14") (unit 1)))))
+(symbol (lib_id "Device:D") (at 91.44 110.49 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f6eced85-e0a4-58aa-9308-4b3ce380c5a5")
+(property "Reference" "D14" (at 95.25 109.22 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 97.79 111.76 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 91.44 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 91.44 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "6e0dd5fd-b27c-5364-82f0-471c7a7a34c9"))(pin "2" (uuid "102db579-b611-570b-a652-da07696a37a3"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D14") (unit 1)))))
+(text "/  r3c2" (exclude_from_sim no) (at 82.18 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "99ea38ea-31bb-550c-9d7b-a01be5f4b889"))
+(symbol (lib_id "Switch:SW_Push") (at 116.84 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "04b521f3-fd79-58c2-a32d-a1d4b8886e7c")
+(property "Reference" "SW15" (at 116.84 101.60 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 116.84 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 116.84 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 116.84 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "4280ebbd-b02d-5351-ac3d-0cd505177318"))(pin "2" (uuid "2cb5996a-54d9-5843-b15f-ad4f13d930e8"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW15") (unit 1)))))
+(symbol (lib_id "Device:D") (at 121.92 110.49 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4f077f74-a0d1-5d2f-9794-c7c5a5f59e7c")
+(property "Reference" "D15" (at 125.73 109.22 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 128.27 111.76 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 121.92 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 121.92 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "e3dc5c3e-c95b-5fe6-b420-3dbf1c76be79"))(pin "2" (uuid "e24d5154-d343-52d5-b992-e675ba80146c"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D15") (unit 1)))))
+(text ".  r3c3" (exclude_from_sim no) (at 112.66 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1aaa0d97-e229-53e1-b678-e22c7b900971"))
+(symbol (lib_id "Switch:SW_Push") (at 147.32 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "caa5e201-e3d0-561d-87e6-c5828acdff4c")
+(property "Reference" "SW16" (at 147.32 101.60 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 147.32 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 147.32 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 147.32 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "168ce9d1-8e5b-5c9f-89f8-d3282398f6d2"))(pin "2" (uuid "d9f83a1f-a081-5a1d-b97a-186791d58d28"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW16") (unit 1)))))
+(symbol (lib_id "Device:D") (at 152.40 110.49 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "40b69c99-2056-5f60-a3ac-ba083d6d09f3")
+(property "Reference" "D16" (at 156.21 109.22 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 158.75 111.76 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 152.40 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 152.40 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "ea8072d9-1981-57f4-a9e5-d256bd20d33e"))(pin "2" (uuid "222f128c-4ee0-562d-926b-af2267bef87d"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D16") (unit 1)))))
+(text ",  r3c4" (exclude_from_sim no) (at 143.14 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "abf218b1-74de-53dd-96ad-43d465db21a2"))
+(symbol (lib_id "Switch:SW_Push") (at 177.80 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f35edded-ab75-5025-a76e-d8d8fbc1cf08")
+(property "Reference" "SW17" (at 177.80 101.60 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 177.80 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 177.80 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 177.80 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "93cd054a-41f1-5a81-91e3-55f323927c3e"))(pin "2" (uuid "c5b9ed49-986f-54e8-b715-d8d107524481"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW17") (unit 1)))))
+(symbol (lib_id "Device:D") (at 182.88 110.49 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3c588f39-1d27-5f88-8e9a-243b2906d9be")
+(property "Reference" "D17" (at 186.69 109.22 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 189.23 111.76 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 182.88 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 182.88 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "9dc9e3e9-f9c0-5206-b4ab-c4def546c5fb"))(pin "2" (uuid "26488561-d576-55ad-9093-ac10bc51c87c"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D17") (unit 1)))))
+(text "M  r3c5" (exclude_from_sim no) (at 173.62 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fe7e1bbc-791e-5840-a57c-85ba9d26ef3d"))
+(symbol (lib_id "Switch:SW_Push") (at 208.28 106.68 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9876ab6c-ff90-5596-8c02-d1e7976ae189")
+(property "Reference" "SW18" (at 208.28 101.60 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 208.28 109.22 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 208.28 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 208.28 106.68 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "170eb6ca-2901-506a-9aeb-a2b55636655e"))(pin "2" (uuid "b36cd5a1-7904-5b6b-9d69-0fd0fa5d05d3"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW18") (unit 1)))))
+(symbol (lib_id "Device:D") (at 213.36 110.49 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4812e957-8053-5470-b64b-74f24f6eef75")
+(property "Reference" "D18" (at 217.17 109.22 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 219.71 111.76 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 213.36 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 213.36 110.49 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "618875f9-9157-5f69-85d7-4ef80ca499c3"))(pin "2" (uuid "416d5556-bfad-5d0b-bfa6-79f95ed1722c"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D18") (unit 1)))))
+(text "N  r3c6" (exclude_from_sim no) (at 204.10 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "08ff2380-d687-5d55-a751-0a2c62aeb9a3"))
+(symbol (lib_id "Switch:SW_Push") (at 147.32 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "07157968-e070-5946-857c-8afac970904d")
+(property "Reference" "SW19" (at 147.32 129.54 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 147.32 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 147.32 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 147.32 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "05bc56f2-5491-5f82-b42d-984308be20e4"))(pin "2" (uuid "b0df2b2c-5518-581a-8b59-55467ddb1d66"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW19") (unit 1)))))
+(symbol (lib_id "Device:D") (at 152.40 138.43 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d8340d5c-7bb3-5167-83a3-209efc2c92dc")
+(property "Reference" "D19" (at 156.21 137.16 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 158.75 139.70 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 152.40 138.43 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 152.40 138.43 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "91742dc0-7d80-54b9-96ef-b9a3758cef0b"))(pin "2" (uuid "63528474-68e7-5b00-a3b3-3a62beb623d5"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D19") (unit 1)))))
+(text "Alt  r4c4" (exclude_from_sim no) (at 143.14 127.00 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "17d145c8-9d18-5b8f-971a-2189dbd8fdea"))
+(symbol (lib_id "Switch:SW_Push") (at 177.80 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5dc04bef-1a44-5bde-bce0-0a635bd3b74b")
+(property "Reference" "SW20" (at 177.80 129.54 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 177.80 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 177.80 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 177.80 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "0aa191ea-ab6e-5c4d-b1ee-cb5b6c50f73c"))(pin "2" (uuid "4219f2e3-ade0-5542-9afb-a5b2dbe79e5b"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW20") (unit 1)))))
+(symbol (lib_id "Device:D") (at 182.88 138.43 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "509c874b-5448-50c6-ad00-32710d380c38")
+(property "Reference" "D20" (at 186.69 137.16 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 189.23 139.70 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 182.88 138.43 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 182.88 138.43 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "312c93ee-bf35-5bf3-a019-10ede25bfbd6"))(pin "2" (uuid "79cec741-d3d7-5141-b14a-e678bffac484"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D20") (unit 1)))))
+(text "Raise  r4c5" (exclude_from_sim no) (at 173.62 127.00 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eca056fd-56c7-5725-a742-f28253f96072"))
+(symbol (lib_id "Switch:SW_Push") (at 208.28 134.62 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7035c848-753f-5d36-ab46-459b5b9cce10")
+(property "Reference" "SW21" (at 208.28 129.54 0) (effects (font (size 1.27 1.27))))(property "Value" "MX hot-swap" (at 208.28 137.16 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "shoji:SW_Kailh_Hotswap_MX_1u" (at 208.28 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 208.28 134.62 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "a927065b-4d45-52ac-a84e-f41eed5fb0e2"))(pin "2" (uuid "663be195-f006-56b2-80d4-71bea7e4b58e"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "SW21") (unit 1)))))
+(symbol (lib_id "Device:D") (at 213.36 138.43 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "878e58b6-e746-5e08-904b-50efe128932c")
+(property "Reference" "D21" (at 217.17 137.16 90) (effects (font (size 1.27 1.27))))(property "Value" "1N4148W" (at 219.71 139.70 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Diode_SMD:D_SOD-123" (at 213.36 138.43 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 213.36 138.43 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "55ed85ae-ff31-50d7-84b5-7f94b465ef16"))(pin "2" (uuid "1891126b-a288-59db-ba8e-55a327829b48"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "D21") (unit 1)))))
+(text "Enter  r4c6" (exclude_from_sim no) (at 204.10 127.00 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "98a07a38-a37f-5e36-823c-b826c76b51c6"))
+(label "COL1" (at 50.80 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a0a3a017-7a77-5ba7-be2e-ce3e447f157a"))
+(wire (pts (xy 50.80 40.64) (xy 50.80 50.80)) (stroke (width 0) (type default)) (uuid "269060a3-6f88-55f1-b8e2-6ed6cb173698"))
+(wire (pts (xy 50.80 50.80) (xy 50.80 78.74)) (stroke (width 0) (type default)) (uuid "76b595e9-073f-566c-ad6b-0f6ceca144d5"))
+(wire (pts (xy 50.80 78.74) (xy 50.80 106.68)) (stroke (width 0) (type default)) (uuid "7a6c3946-81a1-5253-b3ac-1bc619b5bd16"))
+(junction (at 50.80 50.80) (diameter 0) (color 0 0 0 0) (uuid "427dab7a-5e65-5524-8b36-d092d0486d7c"))
+(junction (at 50.80 78.74) (diameter 0) (color 0 0 0 0) (uuid "94c8235b-09ef-5d94-82f7-3303f294b783"))
+(label "COL2" (at 81.28 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6d4eb8a0-b9b4-5661-8847-2a66db74d970"))
+(wire (pts (xy 81.28 40.64) (xy 81.28 50.80)) (stroke (width 0) (type default)) (uuid "cf707d44-62c2-59bb-abf8-cc7b273b0181"))
+(wire (pts (xy 81.28 50.80) (xy 81.28 78.74)) (stroke (width 0) (type default)) (uuid "a27b9972-8663-5bdd-b20c-d4315777a816"))
+(wire (pts (xy 81.28 78.74) (xy 81.28 106.68)) (stroke (width 0) (type default)) (uuid "3aefd8c0-4e74-59cd-830a-55bc3b634b9d"))
+(junction (at 81.28 50.80) (diameter 0) (color 0 0 0 0) (uuid "7b701d78-5059-571d-a482-2733b7498e9f"))
+(junction (at 81.28 78.74) (diameter 0) (color 0 0 0 0) (uuid "c95e6bb3-13aa-5289-beeb-4066e9e1816a"))
+(label "COL3" (at 111.76 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d5c26ddb-1b86-5f83-9136-2bcd12d84e7e"))
+(wire (pts (xy 111.76 40.64) (xy 111.76 50.80)) (stroke (width 0) (type default)) (uuid "0ac0c30f-7856-5322-be01-39b48c7523aa"))
+(wire (pts (xy 111.76 50.80) (xy 111.76 78.74)) (stroke (width 0) (type default)) (uuid "6853675a-e27d-5fbc-bc7d-3623b4862242"))
+(wire (pts (xy 111.76 78.74) (xy 111.76 106.68)) (stroke (width 0) (type default)) (uuid "1df45c8a-ce84-530a-a888-6aeef61a9bc0"))
+(junction (at 111.76 50.80) (diameter 0) (color 0 0 0 0) (uuid "9693d0f8-5252-50ac-95b1-ca1d4e02547b"))
+(junction (at 111.76 78.74) (diameter 0) (color 0 0 0 0) (uuid "ac7acde5-3f8c-5088-bdbb-21a001f141ba"))
+(label "COL4" (at 142.24 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b4dde849-86c2-5250-92d2-c63341494c9b"))
+(wire (pts (xy 142.24 40.64) (xy 142.24 50.80)) (stroke (width 0) (type default)) (uuid "eb31bca1-b278-55ce-b6fc-4176ca00293b"))
+(wire (pts (xy 142.24 50.80) (xy 142.24 78.74)) (stroke (width 0) (type default)) (uuid "9d7a1fce-467a-5d64-a18b-1c02a09ddc64"))
+(wire (pts (xy 142.24 78.74) (xy 142.24 106.68)) (stroke (width 0) (type default)) (uuid "9e7768ba-cb36-5753-ac87-435fc3ebf718"))
+(wire (pts (xy 142.24 106.68) (xy 142.24 134.62)) (stroke (width 0) (type default)) (uuid "cc7781c3-8b2c-517a-9ce3-b66d1bd55e60"))
+(junction (at 142.24 50.80) (diameter 0) (color 0 0 0 0) (uuid "37aef14e-072f-5077-8042-e523206f007d"))
+(junction (at 142.24 78.74) (diameter 0) (color 0 0 0 0) (uuid "8588039c-7fd1-52b3-bdec-7bf07030b3e0"))
+(junction (at 142.24 106.68) (diameter 0) (color 0 0 0 0) (uuid "51066d94-1867-5686-a2e4-4378e49e3fcc"))
+(label "COL5" (at 172.72 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "54f6d518-9850-5370-a410-f173586f2dfe"))
+(wire (pts (xy 172.72 40.64) (xy 172.72 50.80)) (stroke (width 0) (type default)) (uuid "a9466399-a26e-537d-acde-b781f076b6b9"))
+(wire (pts (xy 172.72 50.80) (xy 172.72 78.74)) (stroke (width 0) (type default)) (uuid "3fd2fc4f-c2b8-58df-b6c5-09f58b75bc33"))
+(wire (pts (xy 172.72 78.74) (xy 172.72 106.68)) (stroke (width 0) (type default)) (uuid "30aa25f1-de98-598d-bd9b-96f9485fbd7c"))
+(wire (pts (xy 172.72 106.68) (xy 172.72 134.62)) (stroke (width 0) (type default)) (uuid "950852b6-95db-5d71-ac69-a27fa3075005"))
+(junction (at 172.72 50.80) (diameter 0) (color 0 0 0 0) (uuid "5e2431ba-9e12-5cc3-9402-00df0ab684f5"))
+(junction (at 172.72 78.74) (diameter 0) (color 0 0 0 0) (uuid "534ace81-b1b3-591d-9e7c-becf37800878"))
+(junction (at 172.72 106.68) (diameter 0) (color 0 0 0 0) (uuid "2aabc6ec-b7a3-5b4b-b84e-f340a15128d5"))
+(label "COL6" (at 203.20 40.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5af05476-69ff-5fa5-9f19-2483a063181a"))
+(wire (pts (xy 203.20 40.64) (xy 203.20 50.80)) (stroke (width 0) (type default)) (uuid "18361a45-8fef-5eb6-897c-5bcbbfcb4090"))
+(wire (pts (xy 203.20 50.80) (xy 203.20 78.74)) (stroke (width 0) (type default)) (uuid "f92fd7a6-786c-592b-b459-6bb28b2feb31"))
+(wire (pts (xy 203.20 78.74) (xy 203.20 106.68)) (stroke (width 0) (type default)) (uuid "b5bbaaa0-28cf-5577-bd4b-cecfa1182a82"))
+(wire (pts (xy 203.20 106.68) (xy 203.20 134.62)) (stroke (width 0) (type default)) (uuid "7d4b57a6-ed3c-5083-ae62-bed1a5a0cddd"))
+(junction (at 203.20 50.80) (diameter 0) (color 0 0 0 0) (uuid "3965a2b9-c901-584f-87f1-c8420ff7a944"))
+(junction (at 203.20 78.74) (diameter 0) (color 0 0 0 0) (uuid "af5a22d0-28a0-507d-a7bb-1630349fa1db"))
+(junction (at 203.20 106.68) (diameter 0) (color 0 0 0 0) (uuid "5c4ee0d7-f018-5c97-97ef-b0f0ecbed0b0"))
+(label "ROW1" (at 38.10 58.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "997d36f5-3589-5c4d-ae37-4461bda2fb44"))
+(wire (pts (xy 38.10 58.42) (xy 60.96 58.42)) (stroke (width 0) (type default)) (uuid "b379e089-cb7e-526a-a9b8-03803e0883ad"))
+(wire (pts (xy 60.96 58.42) (xy 91.44 58.42)) (stroke (width 0) (type default)) (uuid "6704aebb-638a-59b2-aa77-786cab31d9a7"))
+(wire (pts (xy 91.44 58.42) (xy 121.92 58.42)) (stroke (width 0) (type default)) (uuid "3705bf8e-7b9c-5c0f-a991-36c33c9fe891"))
+(wire (pts (xy 121.92 58.42) (xy 152.40 58.42)) (stroke (width 0) (type default)) (uuid "acae0ed7-e79f-550e-9833-0d41b3aea1f5"))
+(wire (pts (xy 152.40 58.42) (xy 182.88 58.42)) (stroke (width 0) (type default)) (uuid "a132d0ed-88b8-54f2-bf3e-c9e91f44356c"))
+(wire (pts (xy 182.88 58.42) (xy 213.36 58.42)) (stroke (width 0) (type default)) (uuid "e4a1c6df-6b95-58e3-8487-4a8138eacc0a"))
+(junction (at 60.96 58.42) (diameter 0) (color 0 0 0 0) (uuid "85461801-2af0-5e6c-b922-d9834184dde1"))
+(junction (at 91.44 58.42) (diameter 0) (color 0 0 0 0) (uuid "b2774fb1-b100-5988-8be1-9ebbb6c23732"))
+(junction (at 121.92 58.42) (diameter 0) (color 0 0 0 0) (uuid "4f275224-dccb-5487-bf3e-3a7b28cbdbc9"))
+(junction (at 152.40 58.42) (diameter 0) (color 0 0 0 0) (uuid "06263fb0-60db-5a29-ac45-d2b2a1f095a5"))
+(junction (at 182.88 58.42) (diameter 0) (color 0 0 0 0) (uuid "1392ece3-dd8d-540b-924d-fac0e384b533"))
+(label "ROW2" (at 38.10 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7322536c-d937-53c0-a129-15c27da83745"))
+(wire (pts (xy 38.10 86.36) (xy 60.96 86.36)) (stroke (width 0) (type default)) (uuid "407b566f-2b62-51f9-943a-276c3b24e1de"))
+(wire (pts (xy 60.96 86.36) (xy 91.44 86.36)) (stroke (width 0) (type default)) (uuid "ec168e7b-0636-55ca-8b03-74ccbd639532"))
+(wire (pts (xy 91.44 86.36) (xy 121.92 86.36)) (stroke (width 0) (type default)) (uuid "451ce6f4-1e96-50fd-945d-ee9a076506d2"))
+(wire (pts (xy 121.92 86.36) (xy 152.40 86.36)) (stroke (width 0) (type default)) (uuid "3d08e040-f8a0-55cc-8011-f0583eb0bb02"))
+(wire (pts (xy 152.40 86.36) (xy 182.88 86.36)) (stroke (width 0) (type default)) (uuid "4ee7ad5d-19fc-5101-b512-ca8d8f5b4201"))
+(wire (pts (xy 182.88 86.36) (xy 213.36 86.36)) (stroke (width 0) (type default)) (uuid "34062b8f-ce08-5296-a588-78f4a8c2ee8a"))
+(junction (at 60.96 86.36) (diameter 0) (color 0 0 0 0) (uuid "7995dcfb-e6ec-5c62-adba-452ea8a4acb4"))
+(junction (at 91.44 86.36) (diameter 0) (color 0 0 0 0) (uuid "6b08d6f8-612f-5faa-8625-ff1e9ea2b0e7"))
+(junction (at 121.92 86.36) (diameter 0) (color 0 0 0 0) (uuid "c16af6d0-f680-5d40-bc8d-7c9019b04289"))
+(junction (at 152.40 86.36) (diameter 0) (color 0 0 0 0) (uuid "6d410a96-eafb-5c8e-af56-3ad26b8ebeba"))
+(junction (at 182.88 86.36) (diameter 0) (color 0 0 0 0) (uuid "4fd82980-4af6-539c-8bc8-5baf3816797e"))
+(label "ROW3" (at 38.10 114.30 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b2a2e417-77a6-59b1-8679-1235f56fbbdc"))
+(wire (pts (xy 38.10 114.30) (xy 60.96 114.30)) (stroke (width 0) (type default)) (uuid "72f1a4b2-f3c4-5596-bd9b-a5d098f20615"))
+(wire (pts (xy 60.96 114.30) (xy 91.44 114.30)) (stroke (width 0) (type default)) (uuid "873c46a0-0f7e-5353-902e-74e26978012e"))
+(wire (pts (xy 91.44 114.30) (xy 121.92 114.30)) (stroke (width 0) (type default)) (uuid "95349bbc-1ae7-5fcc-9b0d-7369dfd739b5"))
+(wire (pts (xy 121.92 114.30) (xy 152.40 114.30)) (stroke (width 0) (type default)) (uuid "29c189cd-6079-5597-9dad-856116b49d8d"))
+(wire (pts (xy 152.40 114.30) (xy 182.88 114.30)) (stroke (width 0) (type default)) (uuid "29f84d58-2553-5d35-a80b-4d0d48fbdb91"))
+(wire (pts (xy 182.88 114.30) (xy 213.36 114.30)) (stroke (width 0) (type default)) (uuid "3e8cf7cf-8e6e-5558-ac30-8af3b6aeb033"))
+(junction (at 60.96 114.30) (diameter 0) (color 0 0 0 0) (uuid "dcb7a543-ac3e-5a43-91e1-9facd6bc715b"))
+(junction (at 91.44 114.30) (diameter 0) (color 0 0 0 0) (uuid "9d36b053-d29a-55a1-9bb2-e675e1233900"))
+(junction (at 121.92 114.30) (diameter 0) (color 0 0 0 0) (uuid "bdce9cd5-f16e-54ab-b54d-12f59964d832"))
+(junction (at 152.40 114.30) (diameter 0) (color 0 0 0 0) (uuid "b4126b42-0495-5f9b-b10f-454fef760312"))
+(junction (at 182.88 114.30) (diameter 0) (color 0 0 0 0) (uuid "04ba949a-1884-5675-902b-dc2ae88f85a7"))
+(label "ROW4" (at 129.54 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "58e85a73-dce0-5ab2-a309-d5a4b345a308"))
+(wire (pts (xy 129.54 142.24) (xy 152.40 142.24)) (stroke (width 0) (type default)) (uuid "ca612960-2a49-5121-bd52-f525b0e993f1"))
+(wire (pts (xy 152.40 142.24) (xy 182.88 142.24)) (stroke (width 0) (type default)) (uuid "cefbef6a-a120-54b2-9c02-f0d06feb3a18"))
+(wire (pts (xy 182.88 142.24) (xy 213.36 142.24)) (stroke (width 0) (type default)) (uuid "69c80631-18a6-5a15-a5a9-9872e9d68be6"))
+(junction (at 152.40 142.24) (diameter 0) (color 0 0 0 0) (uuid "3370bd6d-7826-5056-88db-e244cd88ce2f"))
+(junction (at 182.88 142.24) (diameter 0) (color 0 0 0 0) (uuid "7367c15f-468e-5c53-b688-7a0ae236ee55"))
+(text "Controller, USB at the top" (exclude_from_sim no) (at 281.94 54.61 0) (effects (font (size 2.5 2.5)) (justify left bottom)) (uuid "b03afc03-2e78-5895-980e-af147638a0de"))
+(symbol (lib_id "shoji:KB2040") (at 302.26 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d15e995f-63c1-5163-8409-9ed3d24a97d8")
+(property "Reference" "U1" (at 302.26 61.51 0) (effects (font (size 1.27 1.27))))(property "Value" "KB2040" (at 302.26 98.51 0) (effects (font (size 1.27 1.27))))(property "Footprint" "shoji:ProMicro_RP2040" (at 302.26 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 302.26 80.01 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "ed7780e8-7d20-58f4-afcb-409e9771679e"))(pin "2" (uuid "4c8c3327-7fba-5733-9035-1bffde779c29"))(pin "3" (uuid "2bfb5acd-7009-5996-8c0d-63c602af3cba"))(pin "4" (uuid "31c7777e-0f88-53c8-9dff-76292c0c171b"))(pin "5" (uuid "d8be67f8-4220-5910-9079-97aabb8a82f3"))(pin "6" (uuid "3903717e-a524-525b-ac39-b533cd83aa2f"))(pin "7" (uuid "7a3de0e3-cc49-51aa-8734-0775212cdcd7"))(pin "8" (uuid "09b5eeb7-b204-592c-9e79-23bdb3b42965"))(pin "9" (uuid "8b4646eb-9781-518d-a279-3a41397ab798"))(pin "10" (uuid "43922894-5177-538e-9c44-2fa025bcfe00"))(pin "11" (uuid "acce268a-d41b-5263-8bfd-7e525ead930a"))(pin "12" (uuid "aab0ba4a-e460-5a20-b759-8899215456c8"))(pin "13" (uuid "d0786a17-5079-5879-90e8-e2ee92524e8b"))(pin "14" (uuid "e7771b8b-8359-5f9a-b95b-8af4b3e1ebd3"))(pin "15" (uuid "6d1bb910-27da-5e85-baea-08b5682f3e2f"))(pin "16" (uuid "982daf84-e94b-5f5f-b66d-4c91257ec83b"))(pin "17" (uuid "0d9fc5a6-8f4e-5d35-bea4-73d94f3dac34"))(pin "18" (uuid "f81e6594-279f-5957-87ef-49548786fa19"))(pin "19" (uuid "eef05e24-8f26-5d22-9ce3-53d70dd76ff7"))(pin "20" (uuid "753e163d-190f-5b60-93c3-8aeb6c0eea72"))(pin "21" (uuid "b125bf37-9579-5425-a159-5d3f7d372d40"))(pin "22" (uuid "87147c18-559d-5948-969c-7a37275a16fe"))(pin "23" (uuid "70e138b4-82ef-5c50-a6de-f5a0818bc820"))(pin "24" (uuid "3e2d2c37-2152-5c80-a7d0-8b444674e4c5"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "U1") (unit 1)))))
+(wire (pts (xy 287.02 66.04) (xy 276.86 66.04)) (stroke (width 0) (type default)) (uuid "a83afdc8-ff61-528b-8493-d278fcd5f1a2"))
+(label "SPARE_MCU" (at 276.86 66.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2414919a-c9f5-55f4-a734-7a46c96fbbf3"))
+(wire (pts (xy 287.02 68.58) (xy 276.86 68.58)) (stroke (width 0) (type default)) (uuid "a7f5ab5e-d6af-531c-ad67-24bc33880d72"))
+(label "DATA_MCU" (at 276.86 68.58 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ed82f3a2-974a-5731-9e94-291d45749db7"))
+(wire (pts (xy 287.02 71.12) (xy 276.86 71.12)) (stroke (width 0) (type default)) (uuid "cd0c5ebb-3acb-5183-82b9-553f4ffbc3bb"))
+(label "GND" (at 276.86 71.12 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f1f82e9c-e7d8-5701-b349-4b3ecea52d37"))
+(wire (pts (xy 287.02 73.66) (xy 276.86 73.66)) (stroke (width 0) (type default)) (uuid "7b56eb6f-cbf4-52e4-805e-13d2dcee52d1"))
+(label "GND" (at 276.86 73.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "dabe527f-16a6-5c21-986d-24f6e1aa8edd"))
+(no_connect (at 287.02 76.20) (uuid "fa83df8e-e099-573a-9efa-f66533316b56"))
+(no_connect (at 287.02 78.74) (uuid "88a0e6d4-904f-503a-a65d-639631213947"))
+(wire (pts (xy 287.02 81.28) (xy 276.86 81.28)) (stroke (width 0) (type default)) (uuid "a4de0ad1-7e63-5301-93e4-ad7aa6d3dfd2"))
+(label "ROW1" (at 276.86 81.28 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "558eb12f-3846-5fb1-ba53-aa2d5dc11b22"))
+(wire (pts (xy 287.02 83.82) (xy 276.86 83.82)) (stroke (width 0) (type default)) (uuid "7d5415bb-9d2d-54dc-b914-cc82d2b4708c"))
+(label "ROW2" (at 276.86 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "99061eb7-e8f2-5028-b1af-a45120e0d621"))
+(wire (pts (xy 287.02 86.36) (xy 276.86 86.36)) (stroke (width 0) (type default)) (uuid "2ade4a9f-6d1b-58ec-b456-8c745ef2a31f"))
+(label "ROW3" (at 276.86 86.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "01a0420a-c147-5d56-bb4a-7299ee03bd98"))
+(wire (pts (xy 287.02 88.90) (xy 276.86 88.90)) (stroke (width 0) (type default)) (uuid "983a5146-b36f-5f2a-bc01-d4e38f1347e2"))
+(label "ROW4" (at 276.86 88.90 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "cbab0e1b-0064-5038-bc4c-7e027d7d6a2f"))
+(wire (pts (xy 287.02 91.44) (xy 276.86 91.44)) (stroke (width 0) (type default)) (uuid "07b801ab-5a3b-57e9-b8d1-5de7b97b50b9"))
+(label "COL6" (at 276.86 91.44 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "226b8bcc-1554-5aa5-8369-94bc440c24ce"))
+(wire (pts (xy 287.02 93.98) (xy 276.86 93.98)) (stroke (width 0) (type default)) (uuid "3f64043b-dcd4-5724-b936-1b752ff0d569"))
+(label "COL5" (at 276.86 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a310af8b-4885-5b17-8517-ce3acdd69fb3"))
+(no_connect (at 317.50 93.98) (uuid "3c3f2381-35ea-55fd-aebf-0eaac9de6aaa"))
+(no_connect (at 317.50 91.44) (uuid "39787d85-3e94-57f2-9770-4ba063c10a6b"))
+(wire (pts (xy 317.50 88.90) (xy 327.66 88.90)) (stroke (width 0) (type default)) (uuid "d1af872d-a8c1-51ea-b2a9-611bd53aae40"))
+(label "HAND" (at 327.66 88.90 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "dc945c1f-20b7-5767-a97a-b5690b6ff7da"))
+(no_connect (at 317.50 86.36) (uuid "1022415d-c6b8-570d-82b6-2df44f430b71"))
+(wire (pts (xy 317.50 83.82) (xy 327.66 83.82)) (stroke (width 0) (type default)) (uuid "3e3b9f01-aa5b-5da1-8815-7a0ca339b370"))
+(label "COL4" (at 327.66 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cd29aa5e-a602-5be7-868c-2b502636050c"))
+(wire (pts (xy 317.50 81.28) (xy 327.66 81.28)) (stroke (width 0) (type default)) (uuid "b7e245f5-35e1-5d01-8c93-a0054e97eddb"))
+(label "COL3" (at 327.66 81.28 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7b556ca4-d135-528b-a7aa-f3cb212a03ad"))
+(wire (pts (xy 317.50 78.74) (xy 327.66 78.74)) (stroke (width 0) (type default)) (uuid "269572af-10c0-5d4c-91c1-cf345a5bd806"))
+(label "COL2" (at 327.66 78.74 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "15be83d1-d905-5c95-8e38-bd0ec8f16947"))
+(wire (pts (xy 317.50 76.20) (xy 327.66 76.20)) (stroke (width 0) (type default)) (uuid "864fc204-6279-5121-9e4d-6e62e2e47dc8"))
+(label "COL1" (at 327.66 76.20 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "67875f49-5a5d-5184-9ea9-0c33c8078cf9"))
+(no_connect (at 317.50 73.66) (uuid "1b635c58-fd8d-52c3-b08e-e0f120a475e5"))
+(no_connect (at 317.50 71.12) (uuid "8dc5c2fe-6106-5eee-a577-254c5f62c9c4"))
+(wire (pts (xy 317.50 68.58) (xy 327.66 68.58)) (stroke (width 0) (type default)) (uuid "25b5be1b-5ef7-54a9-8af2-9b187f4ad906"))
+(label "GND" (at 327.66 68.58 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "2e81b5e3-d015-504a-9be4-f125bb2d8e8e"))
+(wire (pts (xy 317.50 66.04) (xy 327.66 66.04)) (stroke (width 0) (type default)) (uuid "a211907d-4988-54e1-8fed-4f9643df0574"))
+(label "RAW" (at 327.66 66.04 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "17693e9d-fce0-58e0-ab5e-4344dbf637f5"))
+(text "Link to the other half. Unplug USB before touching this cable." (exclude_from_sim no) (at 251.46 127.00 0) (effects (font (size 2 2)) (justify left bottom)) (uuid "caaf2648-15fd-5084-b9ef-8a44fc84e732"))
+(symbol (lib_id "Connector_Audio:AudioJack4") (at 355.60 147.32 180) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a6276d29-a463-5c7a-8487-2ffbfb064298")
+(property "Reference" "J1" (at 355.60 137.16 0) (effects (font (size 1.27 1.27))))(property "Value" "PJ-320A" (at 355.60 154.94 0) (effects (font (size 1.27 1.27))))(property "Footprint" "shoji:Jack_3.5mm_PJ-320A" (at 355.60 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 355.60 147.32 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "S" (uuid "030dc753-8762-550b-944e-fb7c5438831f"))(pin "R2" (uuid "5ccf3532-5406-5f30-95eb-daef389aa8a6"))(pin "R1" (uuid "6aacfc57-044b-5c50-9474-407e23f5546d"))(pin "T" (uuid "5851e11d-d9e4-5de8-91c2-ced675c8fbee"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "J1") (unit 1)))))
+(wire (pts (xy 350.52 142.24) (xy 330.20 142.24)) (stroke (width 0) (type default)) (uuid "9f9dc33c-bff0-5874-bed8-bbbd7cbf9ccc"))
+(label "RAW" (at 330.20 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b529b2f4-06e5-5f43-af30-54b5bffdd57f"))
+(wire (pts (xy 350.52 144.78) (xy 330.20 144.78)) (stroke (width 0) (type default)) (uuid "dc99bda9-d7c7-5867-ba2c-6580fab02c9e"))
+(label "LINK_DATA" (at 330.20 144.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1baa0afe-d7fb-591f-a70c-61b84897f7a6"))
+(wire (pts (xy 350.52 147.32) (xy 330.20 147.32)) (stroke (width 0) (type default)) (uuid "2bbc9f38-dd2b-5a7f-991d-eed831944981"))
+(label "LINK_SPARE" (at 330.20 147.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "40715033-4e1a-565d-bdea-20b2b1c5ce5a"))
+(wire (pts (xy 350.52 149.86) (xy 330.20 149.86)) (stroke (width 0) (type default)) (uuid "2ab94d7f-5cd5-52f5-b9eb-2ddd67cdc98e"))
+(label "GND" (at 330.20 149.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "529acffd-6cf7-5192-9821-b17a39cada16"))
+(symbol (lib_id "Device:R") (at 287.02 142.24 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eb6fd9b5-e92f-562f-9a40-80a411470859")
+(property "Reference" "R1" (at 287.02 139.70 90) (effects (font (size 1.27 1.27))))(property "Value" "470" (at 287.02 144.78 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 287.02 142.24 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 287.02 142.24 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "cecf3494-713c-5ede-8107-822954cde956"))(pin "2" (uuid "0d2c47ec-058d-5689-b440-9e1e9a3b5b4c"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "R1") (unit 1)))))
+(wire (pts (xy 269.24 142.24) (xy 283.21 142.24)) (stroke (width 0) (type default)) (uuid "63d01a03-b955-5b17-b1b0-3e86b9b8480a"))
+(label "DATA_MCU" (at 269.24 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "aa648a43-0b82-5934-9673-34b388240fec"))
+(wire (pts (xy 290.83 142.24) (xy 306.07 142.24)) (stroke (width 0) (type default)) (uuid "563cc294-aac2-5ad8-b70f-4d5323b1760b"))
+(label "LINK_DATA" (at 306.07 142.24 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7c29b476-7078-5455-ad4b-120f81b998a6"))
+(symbol (lib_id "Device:R") (at 287.02 152.40 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "6fea2d5c-755d-56e9-8b6a-41454930eb35")
+(property "Reference" "R2" (at 287.02 149.86 90) (effects (font (size 1.27 1.27))))(property "Value" "470" (at 287.02 154.94 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 287.02 152.40 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 287.02 152.40 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "00d87e9c-9a70-51d7-bd7d-6e34714e9bbc"))(pin "2" (uuid "6aba7d8c-723d-5c18-ba41-c737a2917e83"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "R2") (unit 1)))))
+(wire (pts (xy 269.24 152.40) (xy 283.21 152.40)) (stroke (width 0) (type default)) (uuid "042a711d-1dc3-5272-b16b-d24a2db9d38d"))
+(label "SPARE_MCU" (at 269.24 152.40 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3daf582f-c5e2-5b2c-8c73-deb4b05e538a"))
+(wire (pts (xy 290.83 152.40) (xy 306.07 152.40)) (stroke (width 0) (type default)) (uuid "b607a884-68ce-52b4-a4d1-e6f8550b1575"))
+(label "LINK_SPARE" (at 306.07 152.40 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5134d014-8bfd-564a-944b-f9cba811fdd5"))
+(symbol (lib_id "Device:R") (at 287.02 172.72 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "81946698-01f3-51b6-8837-87d1e422f146")
+(property "Reference" "R3" (at 287.02 170.18 90) (effects (font (size 1.27 1.27))))(property "Value" "10k" (at 287.02 175.26 90) (effects (font (size 1.27 1.27))))(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder" (at 287.02 172.72 90) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 287.02 172.72 90) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "eda237e0-ee8c-577a-9bc3-d7a9e60eaa15"))(pin "2" (uuid "2d97b165-2592-5cbc-a135-c73c296d6d95"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "R3") (unit 1)))))
+(wire (pts (xy 269.24 172.72) (xy 283.21 172.72)) (stroke (width 0) (type default)) (uuid "18ec9ca0-b5ab-501c-acf8-07441aa11998"))
+(label "HAND" (at 269.24 172.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0c1a8686-2354-5224-973d-665855879622"))
+(wire (pts (xy 290.83 172.72) (xy 306.07 172.72)) (stroke (width 0) (type default)) (uuid "615b75df-d769-54fa-920f-38d962398e53"))
+(label "GND" (at 306.07 172.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f25933c3-ee4f-5bd4-b519-bb3a661d7261"))
+(text "Tells the firmware this is the right half" (exclude_from_sim no) (at 251.46 166.24 0) (effects (font (size 2 2)) (justify left bottom)) (uuid "cc0095d9-1024-584c-a767-0a943272538c"))
+(symbol (lib_id "power:PWR_FLAG") (at 355.60 177.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "268c2ee5-912c-5836-9b4c-a944188fdd5e")
+(property "Reference" "#FLG1" (at 355.60 175.26 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Value" "PWR_FLAG" (at 355.60 172.72 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Footprint" "" (at 355.60 177.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 355.60 177.80 0) (effects (font (size 1.27 1.27)) (hide yes)))(pin "1" (uuid "4c900047-6289-55ec-8689-64bf885ce49e"))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "#FLG1") (unit 1)))))
+(wire (pts (xy 355.60 177.80) (xy 355.60 182.88)) (stroke (width 0) (type default)) (uuid "e57a2dc2-6815-5700-b286-d8d235caf5f5"))
+(wire (pts (xy 355.60 182.88) (xy 365.76 182.88)) (stroke (width 0) (type default)) (uuid "413e5bf8-923d-5eaa-bd76-b026261d3afd"))
+(label "GND" (at 365.76 182.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "92f156e2-0ae7-559a-a71b-c6236f948248"))
+(symbol (lib_id "Mechanical:MountingHole") (at 50.80 190.50 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "78854598-1d6c-5156-9172-eeb0624ed0a0")
+(property "Reference" "H1" (at 50.80 185.42 0) (effects (font (size 1.27 1.27))))(property "Value" "M2" (at 50.80 195.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "MountingHole:MountingHole_2.2mm_M2" (at 50.80 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 50.80 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "H1") (unit 1)))))
+(symbol (lib_id "Mechanical:MountingHole") (at 66.04 190.50 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "5a3dabd8-98b4-53ab-8b42-c7fa5a10fcbd")
+(property "Reference" "H2" (at 66.04 185.42 0) (effects (font (size 1.27 1.27))))(property "Value" "M2" (at 66.04 195.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "MountingHole:MountingHole_2.2mm_M2" (at 66.04 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 66.04 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "H2") (unit 1)))))
+(symbol (lib_id "Mechanical:MountingHole") (at 81.28 190.50 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "99132daa-5f61-5577-b9fd-cc482730bfbd")
+(property "Reference" "H3" (at 81.28 185.42 0) (effects (font (size 1.27 1.27))))(property "Value" "M2" (at 81.28 195.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "MountingHole:MountingHole_2.2mm_M2" (at 81.28 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 81.28 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "H3") (unit 1)))))
+(symbol (lib_id "Mechanical:MountingHole") (at 96.52 190.50 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "f90aca84-ac73-5c0e-917b-daa10329807a")
+(property "Reference" "H4" (at 96.52 185.42 0) (effects (font (size 1.27 1.27))))(property "Value" "M2" (at 96.52 195.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "MountingHole:MountingHole_2.2mm_M2" (at 96.52 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 96.52 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "H4") (unit 1)))))
+(symbol (lib_id "Mechanical:MountingHole") (at 111.76 190.50 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid "3546ad0d-bc41-5ada-abb9-c4f4ead476be")
+(property "Reference" "H5" (at 111.76 185.42 0) (effects (font (size 1.27 1.27))))(property "Value" "M2" (at 111.76 195.58 0) (effects (font (size 1.27 1.27))))(property "Footprint" "MountingHole:MountingHole_2.2mm_M2" (at 111.76 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(property "Datasheet" "" (at 111.76 190.50 0) (effects (font (size 1.27 1.27)) (hide yes)))(instances (project "shoji-right" (path "/017456c0-3739-52d3-8373-975fc565cde9" (reference "H5") (unit 1)))))
+(sheet_instances (path "/" (page "1"))))

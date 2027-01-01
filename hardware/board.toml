@@ -1,0 +1,24 @@
+# Electrical choices for both halves. Key positions come from ../layout/layout.toml.
+# The firmware repeats these pins in ../firmware/shoji/keyboard.json, and check.py
+# compares the two against the finished schematics.
+# GUESS: every value here is a recommendation that the owner has not reviewed.
+
+[matrix]
+rows = ["GP4", "GP5", "GP6", "GP7"]                     # top row to thumb row
+cols = ["GP29", "GP28", "GP27", "GP26", "GP9", "GP8"]   # outer edge inwards
+
+[link]
+data = "GP1"            # jack ring 1, through R1
+spare = "GP0"           # jack ring 2, through R2, unused by the firmware so far
+series_resistor = "470"
+
+[hand]
+pin = "GP20"            # R3 pulls it to 3V3 on the left board, to GND on the right
+resistor = "10k"
+
+[placement]             # mm, left board; the right board mirrors x
+margin = 1.5            # board edge beyond the outer key cells
+controller_width = 21.7 # strip beside the keys for the controller and jack
+diode_offset = [0, 5.0]
+# Screw holes, in key pitches from the first key
+holes = [[0.5, 0.5], [0.5, 1.5], [4.5, 0.5], [3.5, 2.5]]
