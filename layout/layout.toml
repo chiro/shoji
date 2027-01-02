@@ -17,34 +17,37 @@ gap = 1.0
 # rows count down from the top. Fractions such as 4.5 are allowed.
 # The right half is the mirror image of the left, so each position is set once.
 #
-# 42 keys in total (being rechecked against keymap.toml): 6 columns x 3 rows plus 3 thumb keys per half.
+# 48 keys in total (not yet confirmed): 7 columns x 3 rows plus 3 thumb keys per half.
 keys = [
-  [0, 0, "Tab",   "Bksp"],
-  [1, 0, "Q",     "P"],
-  [2, 0, "W",     "O"],
-  [3, 0, "E",     "I"],
-  [4, 0, "R",     "U"],
-  [5, 0, "T",     "Y"],
+  [0, 0, "Esc",   "Bksp"],
+  [1, 0, "Tab",   "["],
+  [2, 0, "Q",     "P"],
+  [3, 0, "W",     "O"],
+  [4, 0, "E",     "I"],
+  [5, 0, "R",     "U"],
+  [6, 0, "T",     "Y"],
 
-  [0, 1, "Ctrl",  "Enter"],
-  [1, 1, "A",     ";"],
-  [2, 1, "S",     "L"],
-  [3, 1, "D",     "K"],
-  [4, 1, "F",     "J"],
-  [5, 1, "G",     "H"],
+  [0, 1, "Del",   "Enter"],
+  [1, 1, "Ctrl",  "]"],
+  [2, 1, "A",     ";"],
+  [3, 1, "S",     "L"],
+  [4, 1, "D",     "K"],
+  [5, 1, "F",     "J"],
+  [6, 1, "G",     "H"],
 
-  [0, 2, "Shift", "Shift"],
-  [1, 2, "Z",     "/"],
-  [2, 2, "X",     "."],
-  [3, 2, "C",     ","],
-  [4, 2, "V",     "M"],
-  [5, 2, "B",     "N"],
+  [0, 2, "SYMB",  "Shift"],
+  [1, 2, "Shift", "="],
+  [2, 2, "Z",     "/"],
+  [3, 2, "X",     "."],
+  [4, 2, "C",     ","],
+  [5, 2, "V",     "M"],
+  [6, 2, "B",     "N"],
 
   # Thumb keys. GUESS: on the same grid, under the three columns nearest the
   # centre, all the same size as the other keys.
-  [3, 3, "Alt",   "Esc"],
-  [4, 3, "META",  "SYMB"],
-  [5, 3, "Space", "GUI"],
+  [4, 3, "Alt",   "-"],
+  [5, 3, "META",  "'"],
+  [6, 3, "Space", "GUI"],
 ]
 # Resting positions, shaded on the print (left labels).
 home = ["A", "S", "D", "F", "Space"]
