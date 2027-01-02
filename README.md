@@ -12,7 +12,7 @@ Nothing here is built yet. **Guess** marks a choice made without the owner's inp
 | Grid | 4 rows × 7 columns per half, all positions filled | Same arrangement as the Ergo42, so little needs relearning. Numbers and symbols go on layers. | Confirmed |
 | Thumb keys | The bottom-row keys nearest the centre, all 1u | Staying on the grid keeps the layout truly ortholinear, and one keycap size fits everywhere. | Guess |
 | Meta key | Under the right thumb's resting position | The owner uses a tiling window manager and wants Meta easy to press. | Guess |
-| Switches | Full-height MX style, Gateron Smoothie | A light linear switch, which the owner prefers. | Confirmed |
+| Switches | Full-height MX style, Gateron Smoothie | A light linear switch, chosen by the owner. | Confirmed |
 | Switch mounting | Hot-swap sockets, soldered by hand | Switches can be changed without soldering. Having the sockets fitted by the factory needs a dearer service. | Confirmed |
 | Key spacing | 19.05 mm × 19.05 mm | The standard spacing for MX keycaps. | Confirmed |
 | Connection | Wired, to the computer and between halves | No batteries, charging or pairing to get right in a first version. | Confirmed |
