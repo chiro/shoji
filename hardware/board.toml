@@ -1,0 +1,27 @@
+# One board serves both hands: the right half is the same board turned 180 degrees.
+# Electrical choices for it. Key positions come from ../layout/layout.toml.
+# The firmware repeats these pins in ../firmware/shoji/keyboard.json, and check.py
+# compares the two against the finished schematics.
+
+# Rows and columns as seen on the left half. On the right half the rows run the
+# other way, which the firmware handles. The pins face the keys, ordered so that
+# the matrix wires reach the chip without crossing.
+[matrix]
+rows = ["GP28", "GP27", "GP19", "GP18"]                          # top row to bottom row
+cols = ["GP26", "GP25", "GP24", "GP23", "GP22", "GP21", "GP20"]  # outer edge inwards
+
+[pins]
+hand = "GP15"           # R11 pulls it high for the left half; solder across JP1 for the right half
+usb_detect = "GP14"     # high when this half has the USB cable
+link_tx = "GP12"        # D+ of the link port; the firmware swaps TX and RX on one half
+link_rx = "GP13"        # D- of the link port
+
+[parts]
+fuse = "C883124"
+
+[placement]             # mm, seen from the front as the left half
+margin = 1.5            # board edge beyond the outer key cells
+controller_width = 17.0 # strip beside the keys for the controller and connectors
+diode_offset = [0, 5.0]
+# Screw holes, in key pitches from the first key. Keep them the same after a 180 degree turn.
+holes = [[0.5, 0.5], [5.5, 0.5], [0.5, 2.5], [5.5, 2.5]]
