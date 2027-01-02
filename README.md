@@ -24,6 +24,8 @@ Nothing here is built yet. **Guess** marks a choice made without the owner's inp
 
 ### Layout
 
+The exact positions are in `layout/layout.toml` (see [Key layout](#key-layout)).
+
 ```text
  Left half                 Right half
  [ ][ ][ ][ ][ ][ ][ ]     [ ][ ][ ][ ][ ][ ][ ]
@@ -39,3 +41,12 @@ The TRRS cable carries power, so plugging or unplugging it while USB is connecte
 ### Not in version 1
 
 Displays, lighting, rotary encoders, trackballs and adjustable tilt are left out to keep the first build simple (guess).
+
+## Key layout
+
+- `layout/layout.toml` holds the key positions. Edit this one.
+- `layout/print/` holds the full-size PDFs for A4 and US Letter, one page per half.
+- `layout/keymap.toml` holds the draft keymap, drawn in `layout/print/shoji-keymap.svg` by `layout/draw_keymap.py`.
+- `layout/draw.py` redraws the PDFs from the positions: `pip install reportlab`, then `python3 layout/draw.py`.
+
+Print at 100% / actual size and check that both rulers on the page measure 100 mm.
