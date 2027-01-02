@@ -1,13 +1,22 @@
-# Circuit boards
+# Circuit board
 
-First draft, one board per half. Both boards are fully routed and pass KiCad's electrical and design rule checks. **Nothing has been built or tested yet**, so read "Before ordering" below.
+First draft. One board serves both hands: **the right half is the same board turned 180 degrees**, with its parts still on the back. It is fully routed and passes KiCad's electrical and design rule checks. **Nothing has been built or tested yet**, so read "Before ordering" below.
 
-- `shoji-left/` and `shoji-right/` are KiCad 9 projects. Open the `.kicad_pro` file.
+- `shoji/` is the KiCad 9 project. Open `shoji.kicad_pro`.
 - `board.toml` holds the pins and placement. Key positions come from `../layout/layout.toml`.
-- `build.sh` runs every check. `build.sh order` also joins both halves into one panel and writes the files for JLCPCB to `order/`. Both need Docker.
-- `build.sh regenerate` rebuilds and reroutes both boards after a change to either `.toml` file. It overwrites edits made in KiCad, and takes a few minutes.
+- `build.sh` runs every check. `build.sh order` also writes the files for JLCPCB to `order/`. Both need Docker.
+- `build.sh regenerate` rebuilds and reroutes the board after a change to either `.toml` file. It overwrites edits made in KiCad, and takes a few minutes.
 
-## What is on each board
+## Left or right
+
+On the right half, close the solder jumper JP1, marked RIGHT. Leave it open on the left half. Both halves take the same firmware, which reads the jumper and turns the rows around.
+
+Turning the board has two effects on the right half:
+
+- Its PC port faces you instead of away from you. Plug the computer into the left half, and use the right half's port for flashing.
+- Its switches are turned too. Uniform keycaps such as DSA should be fine, but Cherry-profile caps can touch the switch housing on one row.
+
+## What is on the board
 
 The board factory solders everything on the back except the sockets. That side is the only one with solder parts, which keeps JLCPCB's cheaper "Economic" assembly possible.
 
@@ -16,14 +25,15 @@ The board factory solders everything on the back except the sockets. That side i
 | SW1-SW28 | MX switch in a Kailh CPG151101S11 hot-swap socket | hand |
 | D1-D28 | 1N4148W diodes | factory |
 | U1, U2, Y1 | RP2040, 16 MB flash, 12 MHz crystal | factory |
-| J1 | USB-C to the computer, on the top edge (PC) | factory |
-| J2 | USB-C to the other half, on the inner edge (LINK) | factory |
+| J1 | USB-C to the computer, on the far edge of the left half (PC) | factory |
+| J2 | USB-C to the other half, in the middle of the inner edge (LINK) | factory |
 | U3, U5 | USBLC6-2SC6 static protection, one per port | factory |
 | F1, D101, U4 | 500 mA resettable fuse, reverse-current diode, 3.3 V regulator | factory |
 | SW101, SW102 | BOOT and RESET buttons | factory |
+| JP1 | Solder jumper, closed on the right half | hand |
 | H1-H5 | M2 screw holes | |
 
-LCSC part numbers are in the schematics and in the exported parts list.
+LCSC part numbers are in the schematic and in the exported parts list.
 
 ## The link port
 
@@ -33,7 +43,7 @@ LINK looks like USB-C but carries 5 V and serial data, not USB. Use an ordinary 
 
 ## Ordering
 
-One panel holds a left and a right half, 151.8 x 160.4 mm. That is cheaper than two separate orders, which would pay the setup, stencil and part loading fees twice. Order it as a panel supplied by the customer with 2 different designs, assembled on the bottom side with "Economic" assembly. Afterwards, snap the halves apart at the small tabs and file the edges smooth.
+One set needs two boards. JLCPCB makes at least 5 and assembles at least 2. Choose "Economic" assembly on the bottom side.
 
 ## Before ordering
 

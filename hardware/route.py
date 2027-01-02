@@ -1,4 +1,4 @@
-"""Route a placed board. usage: route.py <left|right>
+"""Route the placed board. usage: route.py
 
 The key area follows a fixed pattern: columns run down the front, rows run
 across the back, and seven back lanes take the columns to the controller strip.
@@ -17,8 +17,7 @@ import pcbnew
 
 from generate import CFG, HERE, LAYOUT, matrix
 
-side = sys.argv[1]
-name = f"shoji-{side}"
+name = "shoji"
 path = str(HERE / name / f"{name}.kicad_pcb")
 board = pcbnew.LoadBoard(path)
 F, B = pcbnew.F_Cu, pcbnew.B_Cu
@@ -33,8 +32,8 @@ LANE, PITCH = 7.45, 0.7  # first column lane below a key centre, lane spacing
 ROW_BUS = 6.8   # row track below a key centre
 # Front copper costs more, which keeps the ground plane whole. If one factor fails
 # the design rule check or cuts off a piece of ground, the script starts over with the next.
-FACTORS = [2.0, 1.6, 2.5, 3.0, 1.3]
-FRONT = float(sys.argv[2]) if len(sys.argv) > 2 else FACTORS[0]
+FACTORS = [5.0, 4.0, 3.5, 3.0, 2.5, 2.0]
+FRONT = float(sys.argv[1]) if len(sys.argv) > 1 else FACTORS[0]
 VIA_COST = 120  # a 0.1 mm step costs 10
 
 
@@ -85,17 +84,16 @@ def start_over(why):
     later = FACTORS[FACTORS.index(FRONT) + 1:]
     if not later:
         sys.exit(f"{name}: out of ideas")
-    os.execv(sys.executable, [sys.executable, sys.argv[0], side, str(later[0])])
+    os.execv(sys.executable, [sys.executable, sys.argv[0], str(later[0])])
 
 
 # ------------------------------------------------------------- key area
 keys = matrix()
-pins = CFG["matrix"][side]
+pins = CFG["matrix"]
 centre = {(r, c): xy(fps[f"SW{n}"].GetPosition()) for n, (r, c, *_) in enumerate(keys, 1)}
 cols = len(pins["cols"])
-inner_sign = 1 if side == "left" else -1
 # Where the fixed pattern hands over to the grid search
-border = snap(centre[0, cols - 1][0] + inner_sign * (LAYOUT["spacing"]["pitch_x"] / 2 - 1.2), gx)
+border = snap(centre[0, cols - 1][0] + (LAYOUT["spacing"]["pitch_x"] / 2 - 1.2), gx)
 
 targets = {}  # net: [(x, y, layers)]
 for n, (r, c, *_) in enumerate(keys, 1):
@@ -137,7 +135,7 @@ box = board.GetBoardEdgesBoundingBox()
 half = 0.05  # half the outline's line width
 ex0, ey0, ex1, ey1 = (pcbnew.ToMM(box.GetLeft()) + half, pcbnew.ToMM(box.GetTop()) + half,
                       pcbnew.ToMM(box.GetRight()) - half, pcbnew.ToMM(box.GetBottom()) - half)
-lo, hi = (border - 0.3, ex1) if side == "left" else (ex0, border + 0.3)
+lo, hi = border - 0.3, ex1
 x0, y0 = gx - math.ceil((gx - lo) / STEP) * STEP, gy - math.ceil((gy - ey0) / STEP) * STEP
 W, H = math.ceil((hi - x0) / STEP) + 1, math.ceil((ey1 - y0) / STEP) + 1
 SIZE = W * H

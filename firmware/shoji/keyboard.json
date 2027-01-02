@@ -19,8 +19,8 @@
         "enabled": true,
         "matrix_pins": {
             "right": {
-                "rows": ["GP0", "GP1", "GP9", "GP10"],
-                "cols": ["GP2", "GP3", "GP4", "GP5", "GP6", "GP7", "GP8"]
+                "rows": ["GP18", "GP19", "GP27", "GP28"],
+                "cols": ["GP26", "GP25", "GP24", "GP23", "GP22", "GP21", "GP20"]
             }
         },
         "handedness": {

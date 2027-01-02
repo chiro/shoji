@@ -1,5 +1,5 @@
 """Check the netlists KiCad exported against the intended circuit, and against
-the firmware's own pin list. usage: check.py <left.xml> <right.xml>
+the firmware's own pin list. usage: check.py <netlist.xml>
 """
 import json
 import re
@@ -18,10 +18,11 @@ def expect(what, got, want):
         errors.append(f"{what}: got {got}, want {want}")
 
 
-fw_pins = {"left": fw["matrix_pins"], "right": fw["split"]["matrix_pins"]["right"]}
-for side, path in zip(("left", "right"), sys.argv[1:]):
+# The same board is checked as a left half and, turned 180 degrees, as a right half.
+last_row = len(CFG["matrix"]["rows"]) - 1
+for side, fw_pins in (("left", fw["matrix_pins"]), ("right", fw["split"]["matrix_pins"]["right"])):
     where = {}
-    for net in ET.parse(path).getroot().iter("net"):
+    for net in ET.parse(sys.argv[1]).getroot().iter("net"):
         nodes = frozenset((n.get("ref"), n.get("pin")) for n in net.iter("node"))
         for node in nodes:
             where[node] = nodes
@@ -39,17 +40,17 @@ for side, path in zip(("left", "right"), sys.argv[1:]):
     # Walk controller pin -> switch -> diode -> controller pin for every key,
     # starting from the pins the firmware will use.
     found = {}
-    for c, pin in enumerate(fw_pins[side]["cols"]):
+    for c, pin in enumerate(fw_pins["cols"]):
         for ref, p in chip(pin):
             if ref.startswith("SW") and p == "1":
                 beyond = where[ref, "2"] - {(ref, "2")}
                 expect(f"{side} {ref} pin 2", len(beyond), 1)
                 diode, anode = next(iter(beyond))
                 expect(f"{side} {diode} anode pad", anode, "2")
-                row = [r for r, q in enumerate(fw_pins[side]["rows"]) if (diode, "1") in chip(q)]
+                row = [r for r, q in enumerate(fw_pins["rows"]) if (diode, "1") in chip(q)]
                 expect(f"{side} {diode} cathode", len(row), 1)
                 found[ref] = (row[0], c)
-    expect(f"{side} key positions", found, {f"SW{n}": k[:2] for n, k in enumerate(keys, 1)})
+    expect(f"{side} key positions", found, {f"SW{n}": (r if side == "left" else last_row - r, c) for n, (r, c, *_) in enumerate(keys, 1)})
 
     # Supply pins, from the RP2040 datasheet's pin table
     v33, v11, gnd = where["U1", "1"], where["U1", "45"], where["U1", "57"]
@@ -91,8 +92,8 @@ for side, path in zip(("left", "right"), sys.argv[1:]):
     detect = defined.get("USB_VBUS_PIN")
     same("USB sense", ("U1", GPIO[detect]), ("R9", "2"), ("R10", "1"))
     hand = fw["split"]["handedness"]["pin"]
-    same("hand pin", ("U1", GPIO[hand]), ("R11", "2"))
-    expect(f"{side} hand level", ("R11", "1") in (v33 if side == "left" else gnd), True)
+    same("hand pin", ("U1", GPIO[hand]), ("R11", "2"), ("JP1", "1"))
+    expect("hand levels", (("R11", "1") in v33, ("JP1", "2") in gnd), (True, True))
 
 expect("diode direction", fw["diode_direction"], "COL2ROW")
 (layout,) = fw["layouts"].values()
@@ -101,4 +102,4 @@ rows = len(fw["matrix_pins"]["rows"])
 expect("firmware layout", fw_keys, sorted([k[:2] for k in keys] + [(k[0] + rows, k[1]) for k in keys]))
 if errors:
     sys.exit("CIRCUIT CHECK FAILED\n" + "\n".join(errors))
-print(f"Circuit check passed: {2 * len(keys)} keys, supply, flash, clock, USB, link and left/right pin")
+print(f"Circuit check passed: {2 * len(keys)} keys, supply, flash, clock, USB, link and left/right jumper")

@@ -3,7 +3,7 @@
 A 56-key split ortholinear keyboard, 4 rows by 7 columns per half.
 
 * Keyboard maintainer: [chiro](https://github.com/chiro)
-* Hardware: an RP2040 on each half, joined by a USB-C cable that carries 5 V and serial. First draft, not built yet.
+* Hardware: the same RP2040 board for each half, turned 180 degrees and with its RIGHT jumper soldered on the right half, joined by a USB-C cable that carries 5 V and serial. First draft, not built yet.
 
 Build: `qmk compile -kb shoji -km default`. Flash both halves with the same file.
 

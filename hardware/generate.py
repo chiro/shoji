@@ -1,4 +1,4 @@
-"""Write the socket footprint and both schematics.
+"""Write the socket footprint and the schematic.
 
 Run through build.sh: it needs KiCad's stock symbols.
 """
@@ -24,11 +24,14 @@ def uid(*parts):
 
 
 def matrix():
-    """[(row, col, label left, label right)] in switch-number order."""
-    keys = sorted((round(r), round(c), a, b) for c, r, a, b in LAYOUT["layout"]["keys"])
-    assert len({k[:2] for k in keys}) == len(keys), "two keys share a matrix position"
-    assert max(k[0] for k in keys) < len(CFG["matrix"]["left"]["rows"])
-    assert max(k[1] for k in keys) < len(CFG["matrix"]["left"]["cols"])
+    """[(row, col, label as left half, label as right half)] in switch-number order."""
+    spots = {(round(r), round(c)): (a, b) for c, r, a, b in LAYOUT["layout"]["keys"]}
+    last = max(r for r, _ in spots)
+    assert all((last - r, c) in spots for r, c in spots), "the keys must fit the same board turned 180 degrees"
+    keys = sorted((r, c, spots[r, c][0], spots[last - r, c][1]) for r, c in spots)
+    assert len(spots) == len(LAYOUT["layout"]["keys"]), "two keys share a matrix position"
+    assert max(k[0] for k in keys) < len(CFG["matrix"]["rows"])
+    assert max(k[1] for k in keys) < len(CFG["matrix"]["cols"])
     return keys
 
 
@@ -165,9 +168,9 @@ CHIP = {"100n": "C1525", "1u": "C52923", "15p": "C1548", "10u": "C19702", "4.7u"
         "27": "C25100", "1k": "C11702", "5.1k": "C25905", "10k": "C25744", "470": "C25117", "15k": "C25756"}
 
 
-def controller(s, side):
+def controller(s):
     """RP2040 with its supply, clock, flash, USB and buttons, after Raspberry Pi's minimal design example."""
-    pins = CFG["matrix"][side]
+    pins = CFG["matrix"]
     use = {p: f"ROW{i + 1}" for i, p in enumerate(pins["rows"])} | {p: f"COL{i + 1}" for i, p in enumerate(pins["cols"])}
     use |= {CFG["pins"]["usb_detect"]: "VBUS_DET", CFG["pins"]["hand"]: "HAND", CFG["pins"]["link_tx"]: "LINK_TX", CFG["pins"]["link_rx"]: "LINK_RX"}
     assert len(use) == 4 + len(pins["rows"]) + len(pins["cols"]), "a pin is used twice"
@@ -219,9 +222,10 @@ def controller(s, side):
     rc("C", "C4", "10u", 205.74, 218.44, "3V3", "GND", C0603)
     rc("R", "R9", "10k", 104.14, 236.22, "VBUS", "VBUS_DET")
     rc("R", "R10", "15k", 116.84, 236.22, "VBUS_DET", "GND")
-    rc("R", "R11", "10k", 139.7, 236.22, "3V3" if side == "left" else "GND", "HAND")
+    rc("R", "R11", "10k", 139.7, 236.22, "3V3", "HAND")
+    put(s, "Jumper", "SolderJumper_2_Open", "JP1", "RIGHT", "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm", 154.94, 236.22, {"1": "HAND", "2": "GND"}, ref_at=(0, -4), val_at=(0, 4), bom=False)
     s.text("Senses USB power", 99.06, 226.06, 1.5)
-    s.text(f"Marks the {side} half", 134.62, 226.06, 1.5)
+    s.text("Open: left half. Soldered: right half.", 134.62, 226.06, 1.5)
     for i, (value, net) in enumerate([("100n", "3V3")] * 8 + [("100n", "1V1")] * 2 + [("1u", "3V3"), ("1u", "1V1")]):
         rc("C", f"C{i + 5}", value, 30.48 + 12.7 * i, 261.62, net, "GND")
     s.text("Link to the other half: 5 V and serial, not USB.", 347.98, 147.32, 1.5)
@@ -239,12 +243,11 @@ def controller(s, side):
         put(s, "power", "PWR_FLAG", f"#FLG{i + 1}", "PWR_FLAG", "", 223.52 + 10.16 * i, 261.62, {"1": net}, ref_at=(0, -2), val_at=(0, -4))
 
 
-def schematic(side):
-    left = side == "left"
-    s = Sheet(f"shoji-{side}")
+def schematic():
+    s = Sheet("shoji")
     keys = matrix()
     dx, dy, x0, y0 = 27.94, 27.94, 50.8, 50.8
-    s.text(f"shoji, {side} half: key matrix (diodes conduct from column to row)", x0 - 20.32, 27.94, 2.5)
+    s.text("Key matrix. Diodes conduct from column to row. Each key shows its label on the left / right half.", x0 - 20.32, 27.94, 2.5)
 
     def sw(c, r):
         return x0 + dx * c, y0 + dy * r
@@ -252,16 +255,16 @@ def schematic(side):
         x, y = sw(c, r)
         s.symbol("Switch:SW_Push", f"SW{n}", "MX hot-swap", x + 5.08, y, 0, "shoji:SW_Kailh_Hotswap_MX_1u", "12", (0, -5.08), (0, 2.54), hide_value=True)
         s.symbol("Device:D", f"D{n}", "1N4148W", x + 10.16, y + 3.81, 90, "Diode_SMD:D_SOD-123", "12", (3.81, -1.27), (6.35, 1.27), lcsc="C81598")
-        label = names[0 if left else 1].replace("\\", "\\\\").replace('"', '\\"')
+        label = " / ".join(names).replace("\\", "\\\\").replace('"', '\\"')
         s.text(f"{label}  r{r + 1}c{c + 1}", x + 0.9, y - 7.62, 1.27)
-    for c in range(len(CFG["matrix"][side]["cols"])):
+    for c in range(len(CFG["matrix"]["cols"])):
         ys = [sw(c, r)[1] for r, cc, *_ in keys if cc == c]
         x = sw(c, 0)[0]
         s.label(f"COL{c + 1}", x, ys[0] - 10.16)
         s.wire((x, ys[0] - 10.16), *[(x, y) for y in ys])
         for y in ys[:-1]:
             s.dot(x, y)
-    for r in range(len(CFG["matrix"][side]["rows"])):
+    for r in range(len(CFG["matrix"]["rows"])):
         xs = [sw(c, r)[0] + 10.16 for rr, c, *_ in keys if rr == r]
         y = sw(0, r)[1] + 7.62
         start = xs[0] - 22.86
@@ -270,14 +273,14 @@ def schematic(side):
         for x in xs[:-1]:
             s.dot(x, y)
 
-    controller(s, side)
+    controller(s)
     for i in range(len(CFG["placement"]["holes"]) + 1):
         s.symbol("Mechanical:MountingHole", f"H{i + 1}", "M2", 325.12 + 12.7 * i, 241.3, 0, "MountingHole:MountingHole_2.2mm_M2", [], (0, -5.08), (0, 5.08), bom=False)
 
     s.used |= {("Switch", "SW_Push"), ("Device", "D"), ("Mechanical", "MountingHole")}
     libs = [stock(*u) for u in sorted(s.used)]
     return (f'(kicad_sch (version 20250114) (generator "shoji") (uuid "{s.root}") (paper "A3")\n'
-            f'(title_block (title "shoji {side} half") (rev "0.1") (comment 1 "First draft, not reviewed"))\n'
+            f'(title_block (title "shoji, both halves") (rev "0.2") (comment 1 "First draft, not reviewed"))\n'
             "(lib_symbols\n" + "\n".join(libs) + ")\n" + "\n".join(s.items)
             + '\n(sheet_instances (path "/" (page "1"))))\n')
 
@@ -298,14 +301,11 @@ def main():
     pretty = lib / "shoji.pretty"
     pretty.mkdir(parents=True, exist_ok=True)
     (pretty / "SW_Kailh_Hotswap_MX_1u.kicad_mod").write_text(socket_footprint())
-    for side in ("left", "right"):
-        name = f"shoji-{side}"
-        d = HERE / name
-        d.mkdir(exist_ok=True)
-        (d / f"{name}.kicad_sch").write_text(schematic(side))
-        (d / f"{name}.kicad_pro").write_text(project(name))
-        for table, kind, path in (("fp", "fp_lib_table", "shoji.pretty"),):
-            (d / f"{table}-lib-table").write_text(f'({kind}\n  (version 7)\n  (lib (name "shoji")(type "KiCad")(uri "${{KIPRJMOD}}/../lib/{path}")(options "")(descr "Parts for shoji"))\n)\n')
+    d = HERE / "shoji"
+    d.mkdir(exist_ok=True)
+    (d / "shoji.kicad_sch").write_text(schematic())
+    (d / "shoji.kicad_pro").write_text(project("shoji"))
+    (d / "fp-lib-table").write_text('(fp_lib_table\n  (version 7)\n  (lib (name "shoji")(type "KiCad")(uri "${KIPRJMOD}/../lib/shoji.pretty")(options "")(descr "Parts for shoji"))\n)\n')
 
 
 if __name__ == "__main__":
