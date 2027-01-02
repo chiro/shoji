@@ -22,6 +22,8 @@ fi
 bad=0
 kicad-cli sch erc --severity-all --exit-code-violations -o reports/erc.rpt shoji/shoji.kicad_sch || bad=1
 kicad-cli pcb drc --severity-all --schematic-parity --exit-code-violations -o reports/drc.rpt shoji/shoji.kicad_pcb || bad=1
+python3 copper.py 2>&1 | grep -v Debug > reports/copper.txt; tail -n 1 reports/copper.txt
+grep -q "^Copper check passed" reports/copper.txt || bad=1
 [ $bad = 0 ] || { echo "Problems found: see hardware/reports/"; exit 1; }
 if [ "$MODE" = order ]; then
   rm -rf order; mkdir -p order /tmp/gerber

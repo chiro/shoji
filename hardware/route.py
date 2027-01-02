@@ -2,7 +2,8 @@
 
 The key area follows a fixed pattern: columns run down the front, rows run
 across the back, and seven back lanes take the columns to the controller strip.
-Inside that strip a grid search connects everything else. Nets that get in each
+Inside that strip a grid search connects everything else. The connections that
+have to be short (CRITICAL) go first, on the back only, and then stay put. Nets that get in each
 other's way are ripped up and retried, and contested spots become more expensive
 each time. Ground is a pour on both sides, and every ground pad gets its own via.
 """
@@ -15,6 +16,7 @@ import sys
 
 import pcbnew
 
+from copper import CRITICAL, TRUNK, copper_problems
 from generate import CFG, HERE, LAYOUT, matrix
 
 name = "shoji"
@@ -24,15 +26,20 @@ F, B = pcbnew.F_Cu, pcbnew.B_Cu
 LAYERS = (F, B)
 MM = pcbnew.FromMM
 CLEAR, VIA, DRILL = 0.16, 0.6, 0.3  # the rule is 0.15; diagonals cut between grid points
-WIDTHS = {"3V3": 0.22, "1V1": 0.22, "GND": 0.22, "5V": 0.5, "VBUS": 0.5, "VBUS_FUSED": 0.5}  # mm; the rest use SIGNAL
+WIDTHS = {"3V3": 0.3, "1V1": 0.22, "GND": 0.22, "5V": 0.5, "VBUS": 0.5, "VBUS_FUSED": 0.5}  # mm; the rest use SIGNAL
 SIGNAL = 0.2
+PIN = 0.22      # supply pins of the chip
 STEP = 0.1
+# Chip pins whose critical route must pass these points, in mm from the chip's centre:
+# the outer flash lines go round the outside of the lower pads, or they would cross the inner ones
+THROUGH = {("U1", 51): [(0.3, -8.2), (-2.4, -8.2), (-3.5, -9.3)], ("U1", 52): [(0.5, -8.6), (-2.4, -8.6), (-3.1, -9.3)],
+           ("U1", 55): [(6.4, -9.2)], ("U1", 56): [(6.8, -9.2)]}
 SCREW = 2.0     # radius kept clear under a screw head
 LANE, PITCH = 7.45, 0.7  # first column lane below a key centre, lane spacing
 ROW_BUS = 6.8   # row track below a key centre
 # Front copper costs more, which keeps the ground plane whole. If one factor fails
 # the design rule check or cuts off a piece of ground, the script starts over with the next.
-FACTORS = [5.0, 4.0, 3.5, 3.0, 2.5, 2.0]
+FACTORS = [2.5, 5.0, 4.0, 3.5, 3.0, 2.0]
 FRONT = float(sys.argv[1]) if len(sys.argv) > 1 else FACTORS[0]
 VIA_COST = 120  # a 0.1 mm step costs 10
 
@@ -175,7 +182,7 @@ for ref in sorted(fps):  # a fixed order, so that the same board always gives th
 nets = {n: t for n, t in targets.items() if len(t) > 1} | {"/GND": ground}
 ids = {n: i for i, n in enumerate(nets, 1)}
 width = {n: WIDTHS.get(short(n), SIGNAL) for n in nets}
-radii = sorted({w / 2 for w in width.values()}) + [VIA / 2 + 0.001]  # the last one stands for vias
+radii = sorted({w / 2 for w in width.values()} | {PIN / 2, TRUNK[3] / 2}) + [VIA / 2 + 0.001]  # the last one stands for vias
 VIA_R = radii[-1]
 
 
@@ -225,10 +232,15 @@ for r in radii:
             stamp(r, l, min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1]), r + CLEAR + tr,
                   lambda px, py: seg_distance(px, py, a, b), ids.get(t.GetNetname(), -1))
 
-used = {r: [0] * (2 * SIZE) for r in radii}   # how many other nets are too close, per cell
-mine = {}                                     # net: {radius: cells it occupies}
-routes = {}
-history = [0] * (2 * SIZE)
+used, mine, routes, history = {}, {}, {}, []
+
+
+def fresh():
+    """Forget every route that is not on the board."""
+    used.update({r: [0] * (2 * SIZE) for r in radii})  # how many other nets are too close, per cell
+    mine.clear()    # net: {radius: cells it occupies}
+    routes.clear()  # net: [(width, cells along the path)]
+    history[:] = [0] * (2 * SIZE)
 
 
 def disc(radius):
@@ -244,9 +256,9 @@ def claim(net, paths):
     mine[net] = {}
     for r in radii:
         cells = set()
-        for p in paths:
+        for w, p in paths:
             for n, k in enumerate(p):
-                cells.update([k + d for d in discs[r, width[net] / 2]])
+                cells.update([k + d for d in discs[r, w / 2]])
                 if n and abs(p[n - 1] - k) == SIZE:
                     for base in (k % SIZE, k % SIZE + SIZE):
                         cells.update([base + d for d in discs[r, VIA_R]])
@@ -265,9 +277,9 @@ def release(net):
 def conflicts(net):
     """Contested cells on a net's route."""
     bad = set()
-    for p in routes[net]:
+    for w, p in routes[net]:
         for n, k in enumerate(p):
-            if used[width[net] / 2][k] > 1:
+            if used[w / 2][k] > 1:
                 bad.add(k)
             if n and abs(p[n - 1] - k) == SIZE:
                 bad |= {c for c in (k % SIZE, k % SIZE + SIZE) if used[VIA_R][c] > 1}
@@ -277,9 +289,9 @@ def conflicts(net):
 MOVES = [(1, 10), (-1, 10), (W, 10), (-W, 10), (W + 1, 14), (W - 1, 14), (1 - W, 14), (-W - 1, 14)]
 
 
-def search(net, starts, goals, penalty, drop=None):
-    """Cheapest path from starts to goals; with drop, to any new via that drop accepts."""
-    me, r = ids[net], width[net] / 2
+def search(net, w, starts, goals, penalty, drop=None, flat=False):
+    """Cheapest path from starts to goals; with drop, to any new via that drop accepts. Flat: no vias."""
+    me, r = ids[net], w / 2
     own, near = owner[r], used[r]
     via_own, via_near = owner[VIA_R], used[VIA_R]
     if goals:
@@ -324,7 +336,7 @@ def search(net, starts, goals, penalty, drop=None):
                 best[t] = new
                 back[t] = s
                 heapq.heappush(heap, (new + guess(t), t))
-        if via_own[0][k] in (0, me) and via_own[1][k] in (0, me) and (not drop or drop(k)):
+        if not flat and via_own[0][k] in (0, me) and via_own[1][k] in (0, me) and (not drop or drop(k)):
             t = k + (1 - l) * SIZE
             if own[1 - l][k] in (0, me):
                 new = cost + VIA_COST * (1 + history[k] + history[k + SIZE]) * (1 + penalty * (via_near[k] + via_near[k + SIZE]))
@@ -335,23 +347,20 @@ def search(net, starts, goals, penalty, drop=None):
     start_over(f"no path for {net} from {[point(s) for s in list(starts)[:1]]}")
 
 
-def route(net, penalty):
-    if net == "/GND":
-        paths, drops = [], []
-        for ref, x, y in nets[net]:
-            p = search(net, {cell(x, y) + SIZE}, set(), penalty,
-                       lambda k: all(k == d or math.dist(point(k), point(d)) > DRILL + 0.25 for d in drops))
-            drops.append(p[-1] % SIZE)
-            paths.append(p)
-        return paths
-    ends = [{cell(x, y) + LAYERS.index(l) * SIZE for l in on} for x, y, on in nets[net]]
-    for e in ends:
-        for k in e:  # a pad's own centre is always allowed
-            owner[width[net] / 2][k // SIZE][k % SIZE] = ids[net]
-    joined, rest, paths = set(ends[0]), ends[1:], []
+def pad_cells(net, x, y, layers, w):
+    """A pad's centre, where its own net may always go."""
+    cells = {cell(x, y) + LAYERS.index(l) * SIZE for l in layers}
+    for k in cells:
+        owner[w / 2][k // SIZE][k % SIZE] = ids[net]
+    return cells
+
+
+def tree(net, w, ends, penalty, flat=False):
+    """Join all the ends, which are sets of cells."""
+    joined, rest, paths = set(ends[0]), list(ends[1:]), []
     while rest:
-        p = search(net, joined, set().union(*rest), penalty)
-        paths.append(p)
+        p = search(net, w, joined, set().union(*rest), penalty, flat=flat)
+        paths.append((w, p))
         joined |= set(p)
         for e in [e for e in rest if p[-1] in e]:
             joined |= e
@@ -359,45 +368,113 @@ def route(net, penalty):
     return paths
 
 
+def merged(sets):
+    """Join the sets that share a cell."""
+    out = []
+    for s in sets:
+        s = set(s)
+        for o in [o for o in out if o & s]:
+            s |= o
+            out.remove(o)
+        out.append(s)
+    return out
+
+
+def spot(ref, number):
+    p = pad(ref, number)
+    return (*xy(p.GetPosition()), tuple(l for l in LAYERS if p.IsOnLayer(l)))
+
+
+def route_critical(net, penalty):
+    paths = []
+    for pins, _ in critical[net]:
+        w = PIN if short(net) in ("3V3", "1V1") else SIGNAL
+        ends = [pad_cells(net, *spot(*p), w) for p in pins]
+        for x, y in THROUGH.get(pins[0], []):
+            between = {cell(gx + x, gy + y) + SIZE}
+            paths += tree(net, w, [ends[0], between], penalty, flat=True)
+            ends[0] = between
+        paths += tree(net, w, ends, penalty, flat=True)
+    return paths
+
+
+def route_rest(net, penalty):
+    w = width[net]
+    if net == "/GND":
+        paths, drops = [], []
+        for ref, x, y in nets[net]:
+            p = search(net, w, {cell(x, y) + SIZE}, set(), penalty,
+                       lambda k: all(k == d or math.dist(point(k), point(d)) > DRILL + 0.25 for d in drops))
+            drops.append(p[-1] % SIZE)
+            paths.append((w, p))
+        return paths
+    paths = []
+    parts = merged([pad_cells(net, *p, w) for p in nets[net]] + laid.get(net, []))
+    if short(net) == TRUNK[0]:
+        ends = [pad_cells(net, *spot(*p), TRUNK[3]) for p in TRUNK[1:3]]
+        paths += tree(net, TRUNK[3], ends, penalty)
+        parts = merged(parts + [set(p) for _, p in paths])
+    return paths + tree(net, w, parts, penalty)
+
+
 def span(net):
     pts = nets[net]
     return 1e9 if net == "/GND" else max(p[0] for p in pts) - min(p[0] for p in pts) + max(p[1] for p in pts) - min(p[1] for p in pts)
 
 
-order = sorted(nets, key=span)
-for n in order:
-    claim(n, route(n, 0.5))
-for attempt in range(1, 100):
-    bad = {n: c for n in order if (c := conflicts(n))}
-    print(f"{name}: pass {attempt}, {len(bad)} nets in conflict: {' '.join(map(short, bad))}", flush=True)
-    if not bad:
-        break
-    for k in set().union(*bad.values()):
-        history[k] += 1
-    for n in bad:
+def negotiate(what, names, route):
+    fresh()
+    order = sorted(names, key=span)
+    for n in order:
+        claim(n, route(n, 0.5))
+    for attempt in range(1, 60):
+        bad = {n: c for n in order if (c := conflicts(n))}
+        print(f"{name}: {what} pass {attempt}, {len(bad)} nets in conflict: {' '.join(map(short, bad))}", flush=True)
+        if not bad:
+            break
+        for k in set().union(*bad.values()):
+            history[k] += 1
+        for n in bad:
+            release(n)
+            claim(n, route(n, 0.5 * 1.3 ** min(attempt, 20)))
+    else:
+        start_over("nets still in conflict")
+    history[:] = [0] * (2 * SIZE)  # straighten: nothing is contested any more
+    for n in order:
         release(n)
-        claim(n, route(n, 0.5 * 1.3 ** min(attempt, 20)))
-else:
-    start_over("nets still in conflict")
+        claim(n, route(n, 1e4))
+    for n, paths in routes.items():
+        info = board.FindNet(n)
+        seen = set()
+        for w, p in paths:
+            k = 0
+            while k < len(p) - 1:
+                d = p[k + 1] - p[k]
+                if abs(d) == SIZE:
+                    if p[k] % SIZE not in seen:
+                        via(info, point(p[k]))
+                    seen.add(p[k] % SIZE)
+                    k += 1
+                    continue
+                e = k + 1
+                while e + 1 < len(p) and p[e + 1] - p[e] == d:
+                    e += 1
+                track(info, LAYERS[p[k] // SIZE], w, point(p[k]), point(p[e]))
+                k = e
 
-for n, paths in routes.items():
-    info = board.FindNet(n)
-    seen = set()
-    for p in paths:
-        k = 0
-        while k < len(p) - 1:
-            d = p[k + 1] - p[k]
-            if abs(d) == SIZE:
-                if p[k] % SIZE not in seen:
-                    via(info, point(p[k]))
-                seen.add(p[k] % SIZE)
-                k += 1
-                continue
-            e = k + 1
-            while e + 1 < len(p) and p[e + 1] - p[e] == d:
-                e += 1
-            track(info, LAYERS[p[k] // SIZE], width[n], point(p[k]), point(p[e]))
-            k = e
+
+critical = {}
+for job in CRITICAL:
+    critical.setdefault(pad(*job[0][0]).GetNetname(), []).append(job)
+negotiate("critical", critical, route_critical)
+laid = {n: [set(p) for _, p in paths] for n, paths in routes.items()}
+for n, paths in routes.items():  # from here on these are obstacles to the other nets
+    for w, p in paths:
+        for k in p:
+            x, y = point(k)
+            for r in radii:
+                stamp(r, k // SIZE, x, y, x, y, r + CLEAR + w / 2, lambda px, py: math.hypot(px - x, py - y), ids[n])
+negotiate("rest", nets, route_rest)
 
 # --------------------------------------------------------------- ground
 for ref in ("J1", "J2"):  # the shells carry the plugging force, so their legs join the pour solidly
@@ -485,6 +562,8 @@ for j in range(int((ey1 - ey0) / 1.5)):
 board.BuildConnectivity()
 pcbnew.ZONE_FILLER(board).Fill(board.Zones())
 board.BuildConnectivity()
+if problems := copper_problems(board):
+    start_over("; ".join(problems))
 if missing := board.GetConnectivity().GetUnconnectedCount(False):
     start_over(f"{missing} connections missing")
 unrouted = pathlib.Path(path).read_bytes()
