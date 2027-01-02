@@ -17,7 +17,7 @@ gap = 1.0
 # rows count down from the top. Fractions such as 4.5 are allowed.
 # The right half is the mirror image of the left, so each position is set once.
 #
-# 42 keys in total (chosen): 6 columns x 3 rows plus 3 thumb keys per half.
+# 42 keys in total (being rechecked against keymap.toml): 6 columns x 3 rows plus 3 thumb keys per half.
 keys = [
   [0, 0, "Tab",   "Bksp"],
   [1, 0, "Q",     "P"],
@@ -26,7 +26,7 @@ keys = [
   [4, 0, "R",     "U"],
   [5, 0, "T",     "Y"],
 
-  [0, 1, "Ctrl",  "'"],
+  [0, 1, "Ctrl",  "Enter"],
   [1, 1, "A",     ";"],
   [2, 1, "S",     "L"],
   [3, 1, "D",     "K"],
@@ -42,9 +42,9 @@ keys = [
 
   # Thumb keys. GUESS: on the same grid, under the three columns nearest the
   # centre, all the same size as the other keys.
-  [3, 3, "Cmd",   "Alt"],
-  [4, 3, "Lower", "Raise"],
-  [5, 3, "Space", "Enter"],
+  [3, 3, "Alt",   "Esc"],
+  [4, 3, "META",  "SYMB"],
+  [5, 3, "Space", "GUI"],
 ]
 # Resting positions, shaded on the print (left labels).
 home = ["A", "S", "D", "F", "Space"]
