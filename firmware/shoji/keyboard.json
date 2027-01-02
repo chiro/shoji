@@ -12,20 +12,22 @@
     "bootloader": "rp2040",
     "diode_direction": "COL2ROW",
     "matrix_pins": {
-        "rows": ["GP4", "GP5", "GP6", "GP7"],
-        "cols": ["GP29", "GP28", "GP27", "GP26", "GP9", "GP8", "GP3"]
+        "rows": ["GP28", "GP27", "GP19", "GP18"],
+        "cols": ["GP26", "GP25", "GP24", "GP23", "GP22", "GP21", "GP20"]
     },
     "split": {
         "enabled": true,
+        "matrix_pins": {
+            "right": {
+                "rows": ["GP0", "GP1", "GP9", "GP10"],
+                "cols": ["GP2", "GP3", "GP4", "GP5", "GP6", "GP7", "GP8"]
+            }
+        },
         "handedness": {
-            "pin": "GP20"
+            "pin": "GP15"
         },
         "serial": {
-            "driver": "vendor",
-            "pin": "GP1"
-        },
-        "usb_detect": {
-            "enabled": true
+            "driver": "vendor"
         },
         "bootmagic": {
             "matrix": [4, 0]

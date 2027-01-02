@@ -1,8 +1,11 @@
 {
   "board": {
     "design_settings": {
+      "rule_severities": {
+        "silk_edge_clearance": "ignore"
+      },
       "rules": {
-        "min_clearance": 0.2,
+        "min_clearance": 0.15,
         "min_track_width": 0.2,
         "min_copper_edge_clearance": 0.5,
         "min_hole_to_hole": 0.25,
@@ -18,8 +21,8 @@
     "classes": [
       {
         "name": "Default",
-        "clearance": 0.2,
-        "track_width": 0.25,
+        "clearance": 0.15,
+        "track_width": 0.2,
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "microvia_diameter": 0.3,

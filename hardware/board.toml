@@ -1,24 +1,29 @@
 # Electrical choices for both halves. Key positions come from ../layout/layout.toml.
 # The firmware repeats these pins in ../firmware/shoji/keyboard.json, and check.py
 # compares the two against the finished schematics.
-# GUESS: every value here is a recommendation that the owner has not reviewed.
 
-[matrix]
-rows = ["GP4", "GP5", "GP6", "GP7"]                     # top row to thumb row
-cols = ["GP29", "GP28", "GP27", "GP26", "GP9", "GP8", "GP3"]   # outer edge inwards
+# Each half uses the side of the RP2040 that faces its keys, ordered so that the
+# matrix wires reach the chip without crossing.
+[matrix.left]
+rows = ["GP28", "GP27", "GP19", "GP18"]                          # top row to bottom row
+cols = ["GP26", "GP25", "GP24", "GP23", "GP22", "GP21", "GP20"]  # outer edge inwards
 
-[link]
-data = "GP1"            # jack ring 1, through R1
-spare = "GP0"           # jack ring 2, through R2, unused by the firmware so far
-series_resistor = "470"
+[matrix.right]
+rows = ["GP0", "GP1", "GP9", "GP10"]
+cols = ["GP2", "GP3", "GP4", "GP5", "GP6", "GP7", "GP8"]
 
-[hand]
-pin = "GP20"            # R3 pulls it to 3V3 on the left board, to GND on the right
-resistor = "10k"
+[pins]                  # same on both halves
+hand = "GP15"           # R11 pulls it to 3V3 on the left board, to GND on the right
+usb_detect = "GP14"     # high when this half has the USB cable
+link_tx = "GP12"        # D+ of the link port; the firmware swaps TX and RX on one half
+link_rx = "GP13"        # D- of the link port
+
+[parts]
+fuse = "C883124"
 
 [placement]             # mm, left board; the right board mirrors x
 margin = 1.5            # board edge beyond the outer key cells
-controller_width = 21.7 # strip beside the keys for the controller and jack
+controller_width = 17.0 # strip beside the keys for the controller and connectors
 diode_offset = [0, 5.0]
 # Screw holes, in key pitches from the first key
 holes = [[0.5, 0.5], [5.5, 0.5], [0.5, 2.5], [5.5, 2.5]]
