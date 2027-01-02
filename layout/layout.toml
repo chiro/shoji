@@ -1,0 +1,56 @@
+# Key positions for both halves. Edit this file, then run:  python3 layout/draw.py
+#
+# Values marked GUESS are provisional choices that nobody has confirmed yet.
+# Check them by hand on the printed page.
+
+[spacing]
+# Distance between key centres, in mm.
+# 19.05 x 19.05 is the standard spacing for the chosen full-height MX switches.
+pitch_x = 19.05
+pitch_y = 19.05
+# Drawn gap between neighbouring keycaps, in mm (visual only). GUESS
+gap = 1.0
+
+[layout]
+# Each key is [column, row, left label, right label].
+# Columns count from the outer (little finger) edge towards the thumbs, and
+# rows count down from the top. Fractions such as 4.5 are allowed.
+# The right half is the mirror image of the left, so each position is set once.
+#
+# 56 keys in total (decided): 7 columns x 4 rows per half, the same grid as the
+# Ergo42. The thumbs rest on the innermost keys of the bottom row.
+keys = [
+  [0, 0, "Esc",   "Bksp"],
+  [1, 0, "Tab",   "["],
+  [2, 0, "Q",     "P"],
+  [3, 0, "W",     "O"],
+  [4, 0, "E",     "I"],
+  [5, 0, "R",     "U"],
+  [6, 0, "T",     "Y"],
+
+  [0, 1, "Del",   "Enter"],
+  [1, 1, "Ctrl",  "]"],
+  [2, 1, "A",     ";"],
+  [3, 1, "S",     "L"],
+  [4, 1, "D",     "K"],
+  [5, 1, "F",     "J"],
+  [6, 1, "G",     "H"],
+
+  [0, 2, "SYMB",  "Shift"],
+  [1, 2, "Shift", "↑"],
+  [2, 2, "Z",     "/"],
+  [3, 2, "X",     "."],
+  [4, 2, "C",     ","],
+  [5, 2, "V",     "M"],
+  [6, 2, "B",     "N"],
+
+  [0, 3, "GUI",   "→"],
+  [1, 3, "Ctrl",  "↓"],
+  [2, 3, "`",     "←"],
+  [3, 3, "\\",    "="],
+  [4, 3, "Alt",   "-"],
+  [5, 3, "META",  "'"],
+  [6, 3, "Space", "GUI"],
+]
+# Resting positions, shaded on the print (left labels).
+home = ["A", "S", "D", "F", "Space"]
