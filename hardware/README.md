@@ -12,8 +12,8 @@ To move keys, edit `../layout/layout.toml` and run `build.sh`. Do this before ro
 
 | Ref | Part | Side |
 | --- | --- | --- |
-| SW1-SW21 | MX switch in a Kailh CPG151101S11 hot-swap socket | switch on top, socket on the back |
-| D1-D21 | 1N4148W, SOD-123 | back |
+| SW1-SW28 | MX switch in a Kailh CPG151101S11 hot-swap socket | switch on top, socket on the back |
+| D1-D28 | 1N4148W, SOD-123 | back |
 | U1 | Adafruit KB2040 on pin headers, parts side up | top |
 | J1 | PJ-320A 4-pole jack | top |
 | R1, R2 | 470 ohm, 0805, in series with the link wires | back |

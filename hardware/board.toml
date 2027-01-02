@@ -5,7 +5,7 @@
 
 [matrix]
 rows = ["GP4", "GP5", "GP6", "GP7"]                     # top row to thumb row
-cols = ["GP29", "GP28", "GP27", "GP26", "GP9", "GP8"]   # outer edge inwards
+cols = ["GP29", "GP28", "GP27", "GP26", "GP9", "GP8", "GP3"]   # outer edge inwards
 
 [link]
 data = "GP1"            # jack ring 1, through R1
@@ -21,4 +21,4 @@ margin = 1.5            # board edge beyond the outer key cells
 controller_width = 21.7 # strip beside the keys for the controller and jack
 diode_offset = [0, 5.0]
 # Screw holes, in key pitches from the first key
-holes = [[0.5, 0.5], [0.5, 1.5], [4.5, 0.5], [3.5, 2.5]]
+holes = [[0.5, 0.5], [5.5, 0.5], [0.5, 2.5], [5.5, 2.5]]

@@ -183,7 +183,7 @@ def schematic(side):
     left = side == "left"
     s = Sheet(f"shoji-{side}")
     keys = matrix()
-    dx, dy, x0, y0 = 30.48, 27.94, 50.8, 50.8
+    dx, dy, x0, y0 = 27.94, 27.94, 50.8, 50.8
     s.text(f"shoji, {side} half: key matrix (diodes conduct from column to row)", x0 - 20.32, 27.94, 2.5)
 
     def sw(c, r):

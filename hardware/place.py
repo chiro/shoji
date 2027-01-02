@@ -83,13 +83,16 @@ for comp in root.iter("comp"):
             pad.SetNet(nets[ref, pad.GetNumber()])
 assert not place, f"not in the schematic: {sorted(place)}"
 
-thumbs = [(x, y) for (r, _), (x, y) in pos.items() if r == 3]
 left_edge = -px / 2 - m
-outline = [(left_edge, top), (edge, top), (edge, main_bottom), (inner + m, main_bottom)]
-if thumbs:
-    thumb_left, thumb_bottom = min(x for x, _ in thumbs) - px / 2 - m, max(y for _, y in thumbs) + py / 2 + m
-    outline += [(inner + m, thumb_bottom), (thumb_left, thumb_bottom), (thumb_left, main_bottom)]
-outline.append((left_edge, main_bottom))
+last = [(x, y) for (r, _), (x, y) in pos.items() if r == 3]
+last_left = min(x for x, _ in last) - px / 2 - m
+bottom = max(y for _, y in last) + py / 2 + m
+if last_left <= left_edge + 0.01:  # full bottom row: plain rectangle
+    main_bottom = bottom
+    outline = [(left_edge, top), (edge, top), (edge, bottom), (left_edge, bottom)]
+else:
+    outline = [(left_edge, top), (edge, top), (edge, main_bottom), (inner + m, main_bottom), (inner + m, bottom),
+               (last_left, bottom), (last_left, main_bottom), (left_edge, main_bottom)]
 for a, b in zip(outline, outline[1:] + outline[:1]):
     seg = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT)
     seg.SetStart(at(*a))
@@ -104,5 +107,5 @@ title.SetLayer(pcbnew.F_SilkS)
 title.SetTextSize(pcbnew.VECTOR2I_MM(1, 1))
 board.Add(title)
 pcbnew.SaveBoard(str(out), board, True)  # True: leave the project file alone
-w, h = edge - left_edge, outline[-4][1] - top if thumbs else main_bottom - top
+w, h = edge - left_edge, bottom - top
 print(f"{name}: {len(comps) or len(list(root.iter('comp')))} parts, board {w:.1f} x {h:.1f} mm")
