@@ -5,7 +5,7 @@ First draft. One board serves both hands: **the right half is the same board tur
 - `shoji/` is the KiCad 9 project. Open `shoji.kicad_pro`.
 - `board.toml` holds the pins and placement. Key positions come from `../layout/layout.toml`.
 - `build.sh` runs every check. `build.sh order` also writes the files for JLCPCB to `order/`. Both need Docker.
-- `copper.py`, part of those checks, measures the connections that must be short: each supply pin to its own capacitor, the flash, the crystal and the USB resistors. KiCad's rules don't notice when these take a long way round.
+- `copper.py`, part of those checks, measures the connections that must be short: each supply pin to its own capacitor, the flash, the crystal and the USB resistors. It also checks that the two USB lines run side by side without changing layer. KiCad's rules don't notice when these take a long way round.
 - `build.sh regenerate` rebuilds and reroutes the board after a change to either `.toml` file. It overwrites edits made in KiCad, and takes a few minutes.
 
 ## Left or right

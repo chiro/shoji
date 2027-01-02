@@ -16,7 +16,7 @@ import sys
 
 import pcbnew
 
-from copper import CRITICAL, TRUNK, copper_problems
+from copper import CRITICAL, PAIR, TRUNK, copper_problems
 from generate import CFG, HERE, LAYOUT, matrix
 
 name = "shoji"
@@ -34,6 +34,13 @@ STEP = 0.1
 # the outer flash lines go round the outside of the lower pads, or they would cross the inner ones
 THROUGH = {("U1", 51): [(0.3, -8.2), (-2.4, -8.2), (-3.5, -9.3)], ("U1", 52): [(0.5, -8.6), (-2.4, -8.6), (-3.1, -9.3)],
            ("U1", 55): [(6.4, -9.2)], ("U1", 56): [(6.8, -9.2)]}
+# The USB pair runs as one wide track from below its protection chip to above its
+# resistors: the middle of both ends, in mm from the chip's centre, the lines' distance
+# from that middle, and the space the pair takes up
+PAIR_ENDS, PAIR_HALF, PAIR_WIDTH = ((0, -45.2), (-5.5, -10.7)), 0.2, 0.64
+PAIR_SHADE, BIAS = 0.9, 5  # mm beside the pair, and how much dearer the front is there
+TO_CHIP = ("C8",)  # its ground pad gets a track to the chip's, as the key matrix lines fence it in
+SHARED = ("C16", "C15", "C6")
 SCREW = 2.0     # radius kept clear under a screw head
 LANE, PITCH = 7.45, 0.7  # first column lane below a key centre, lane spacing
 ROW_BUS = 6.8   # row track below a key centre
@@ -134,8 +141,15 @@ for c in range(cols):
     targets[net.GetNetname()] = [(border, lane, (B,))]
 # Ground vias under the chip, in the gaps of its solder paste pattern
 GND = board.FindNet("/GND")
-for dx, dy in ((0, 0), (0.8, 0), (-0.8, 0), (0, 0.8), (0, -0.8)):
+CHIP_VIAS = (0, 0), (0.8, 0), (-0.8, 0), (0, 0.8), (0, -0.8)
+for dx, dy in CHIP_VIAS:
     via(GND, (gx + dx, gy + dy))
+
+# The capacitors between the USB lines and the supply share one ground via
+row = [xy(pad(ref, 2).GetPosition()) for ref in SHARED]
+row.append((row[-1][0] - 0.9, row[-1][1]))
+track(GND, B, 0.3, *row)
+via(GND, row[-1])
 
 # ------------------------------------------------------- controller strip
 box = board.GetBoardEdgesBoundingBox()
@@ -177,12 +191,12 @@ for ref in sorted(fps):  # a fixed order, so that the same board always gives th
         if x0 < x < x0 + (W - 1) * STEP and net and not net.startswith("unconnected"):
             if net != "/GND":
                 targets.setdefault(net, []).append((x, y, tuple(LAYERS[l] for l in on)))
-            elif len(on) == 1 and not (fp.GetReference() == "U1" and p.GetNumber() == "57"):
+            elif len(on) == 1 and ref not in SHARED and not (ref == "U1" and p.GetNumber() == "57"):
                 ground.append((fp.GetReference(), x, y))
 nets = {n: t for n, t in targets.items() if len(t) > 1} | {"/GND": ground}
 ids = {n: i for i, n in enumerate(nets, 1)}
 width = {n: WIDTHS.get(short(n), SIGNAL) for n in nets}
-radii = sorted({w / 2 for w in width.values()} | {PIN / 2, TRUNK[3] / 2}) + [VIA / 2 + 0.001]  # the last one stands for vias
+radii = sorted({w / 2 for w in width.values()} | {PIN / 2, TRUNK[3] / 2, PAIR_WIDTH / 2}) + [VIA / 2 + 0.001]  # the last one stands for vias
 VIA_R = radii[-1]
 
 
@@ -233,6 +247,7 @@ for r in radii:
                   lambda px, py: seg_distance(px, py, a, b), ids.get(t.GetNetname(), -1))
 
 used, mine, routes, history = {}, {}, {}, []
+rough = [0] * (2 * SIZE)  # extra cost of a cell, to keep routes out without forbidding them
 
 
 def fresh():
@@ -240,7 +255,7 @@ def fresh():
     used.update({r: [0] * (2 * SIZE) for r in radii})  # how many other nets are too close, per cell
     mine.clear()    # net: {radius: cells it occupies}
     routes.clear()  # net: [(width, cells along the path)]
-    history[:] = [0] * (2 * SIZE)
+    history[:] = rough
 
 
 def disc(radius):
@@ -407,13 +422,12 @@ def route_rest(net, penalty):
                        lambda k: all(k == d or math.dist(point(k), point(d)) > DRILL + 0.25 for d in drops))
             drops.append(p[-1] % SIZE)
             paths.append((w, p))
+            if ref in TO_CHIP:
+                middle = {cell(gx + dx, gy + dy) + l for dx, dy in CHIP_VIAS for l in (0, SIZE)}
+                paths.append((w, search(net, w, set(p), middle, penalty)))
         return paths
     paths = []
     parts = merged([pad_cells(net, *p, w) for p in nets[net]] + laid.get(net, []))
-    if short(net) == TRUNK[0]:
-        ends = [pad_cells(net, *spot(*p), TRUNK[3]) for p in TRUNK[1:3]]
-        paths += tree(net, TRUNK[3], ends, penalty)
-        parts = merged(parts + [set(p) for _, p in paths])
     return paths + tree(net, w, parts, penalty)
 
 
@@ -439,7 +453,7 @@ def negotiate(what, names, route):
             claim(n, route(n, 0.5 * 1.3 ** min(attempt, 20)))
     else:
         start_over("nets still in conflict")
-    history[:] = [0] * (2 * SIZE)  # straighten: nothing is contested any more
+    history[:] = rough  # straighten: nothing is contested any more
     for n in order:
         release(n)
         claim(n, route(n, 1e4))
@@ -467,13 +481,82 @@ critical = {}
 for job in CRITICAL:
     critical.setdefault(pad(*job[0][0]).GetNetname(), []).append(job)
 negotiate("critical", critical, route_critical)
-laid = {n: [set(p) for _, p in paths] for n, paths in routes.items()}
-for n, paths in routes.items():  # from here on these are obstacles to the other nets
-    for w, p in paths:
-        for k in p:
-            x, y = point(k)
-            for r in radii:
-                stamp(r, k // SIZE, x, y, x, y, r + CLEAR + w / 2, lambda px, py: math.hypot(px - x, py - y), ids[n])
+laid = {}
+
+
+def settle():
+    """Turn the routes into obstacles for the other nets."""
+    for n, paths in routes.items():
+        laid.setdefault(n, []).extend(set(p) for _, p in paths)
+        for w, p in paths:
+            for k in p:
+                x, y = point(k)
+                for r in radii:
+                    stamp(r, k // SIZE, x, y, x, y, r + CLEAR + w / 2, lambda px, py: math.hypot(px - x, py - y), ids[n])
+
+
+settle()
+
+# ---------------------------------------------------------------- USB pair
+fresh()
+ids["pair"] = len(ids) + 1
+first, last = (cell(gx + x, gy + y) + SIZE for x, y in PAIR_ENDS)
+middle = search("pair", PAIR_WIDTH, {first}, {last}, 0, flat=True)
+
+
+def clear(a, b):
+    """Whether the pair fits along a straight line."""
+    n = math.ceil(math.dist(a, b) / 0.03)
+    for i in range(n + 1):
+        u, v = ((a[d] + (b[d] - a[d]) * i / n - o) / STEP for d, o in ((0, x0), (1, y0)))
+        for j in {math.floor(v + 1e-6), math.ceil(v - 1e-6)}:
+            if any(owner[PAIR_WIDTH / 2][1][j * W + k] for k in {math.floor(u + 1e-6), math.ceil(u - 1e-6)}):
+                return False
+    return True
+
+
+pts = [point(k) for k in middle]
+line, at = [pts[0], (pts[0][0], pts[0][1] + 3 * STEP)], 3  # both ends run straight down the board
+goal = (pts[-1][0], pts[-1][1] - 3 * STEP)
+pts = pts[:-3] + [goal]
+while line[-1] != goal:  # replace the steps of the grid by the longest straight lines that fit
+    at = next(i for i in range(len(pts) - 1, 0, -1) if i > at and clear(line[-1], pts[i]) or i == at + 1)
+    line.append(pts[at])
+line.append(point(last))
+for net, side in zip(PAIR[:2], (1, -1)):
+    net = "/" + net
+    out = []
+    for i, (x, y) in enumerate(line):
+        dirs = [((b[0] - a[0]) / math.dist(a, b), (b[1] - a[1]) / math.dist(a, b)) for a, b in zip(line[max(i - 1, 0):i + 1], line[max(i, 1):i + 2])]
+        (ax, ay), (bx, by) = dirs[0], dirs[-1]
+        s = side * PAIR_HALF / (1 + ax * bx + ay * by)
+        out.append((x - (ay + by) * s, y + (ax + bx) * s))
+    track(board.FindNet(net), B, SIGNAL, *out)
+    for a, b in zip(out, out[1:]):
+        for r in radii:
+            stamp(r, 1, min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1]), r + CLEAR + SIGNAL / 2,
+                  lambda px, py: seg_distance(px, py, a, b), ids[net])
+        # The ground on the front carries the pair's return current: cross it, don't run along it
+        for k in range(SIZE):
+            if seg_distance(*point(k), a, b) < PAIR_SHADE:
+                rough[k] = BIAS
+    laid[net] = [{cell(*out[0]) + SIZE, cell(*out[-1]) + SIZE}]
+
+
+def route_ends(net, penalty):
+    resistor = {"/" + n: ref for n, ref in zip(PAIR[:2], PAIR[3])}[net]
+    top, bottom = ({k} for k in sorted(laid[net][0]))
+    pads = {(x, y, l) for x, y, l in nets[net]}
+    low = spot(resistor, 1)
+    high = [pad_cells(net, *p, SIGNAL) for p in sorted(pads) if math.dist(p[:2], low[:2]) > 0.1]
+    return tree(net, SIGNAL, [top] + high, penalty, flat=True) + tree(net, SIGNAL, [bottom, pad_cells(net, *low, SIGNAL)], penalty, flat=True)
+
+
+negotiate("USB", ["/" + n for n in PAIR[:2]], route_ends)
+settle()
+negotiate("trunk", ["/" + TRUNK[0]], lambda net, penalty: tree(
+    net, TRUNK[3], [pad_cells(net, *spot(*p), TRUNK[3]) for p in TRUNK[1:3]], penalty, flat=True))
+settle()
 negotiate("rest", nets, route_rest)
 
 # --------------------------------------------------------------- ground

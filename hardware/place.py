@@ -41,9 +41,9 @@ for n, (r, c, *_) in enumerate(keys, 1):
 # Everything is on the back, seen here from the front.
 middle = (max(y for _, y in pos.values()) + py + 2 * m) / 2  # of the board's height
 STRIP = {
-    "J1": (0, 3.65, 0), "U3": (0, 12.2, 90), "R5": (-6.9, 9.6, 90), "R6": (6.9, 9.6, 90),
+    "J1": (0, 3.65, 0), "U3": (0, 12.2, 270), "R5": (-6.9, 9.6, 90), "R6": (6.9, 9.6, 90),
     "F1": (-5.6, 14.6, 90), "D101": (-5.6, 20.4, 90), "U4": (-5.2, 26.2, 0), "C3": (-1.9, 23.6, 90), "C4": (-5.2, 29.2, 0),
-    "SW101": (4, 17.3, 0), "R9": (-2.2, 16, 90), "R10": (-0.9, 16, 90), "SW102": (4, 25.6, 0),
+    "SW101": (4, 17.3, 0), "R9": (-2.9, 16, 90), "R10": (-1.6, 16, 90), "SW102": (4, 25.6, 0),
     # The link port sits at mid-height, so that it faces its twin when the other half is turned
     "J2": (4.85, middle, 270), "U5": (-2.2, 32.4, 0), "R12": (-5.2, 32.6, 90), "R13": (-6.3, 32.6, 90),
 }
