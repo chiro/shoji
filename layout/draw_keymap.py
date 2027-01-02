@@ -5,7 +5,7 @@ from html import escape
 from pathlib import Path
 
 HERE = Path(__file__).parent
-COLS, THUMBS = 7, 3  # per half
+COLS = 7  # per half
 U, GAP, EDGE = 72, 50, 30  # key pitch, gap between halves, page margin
 LAYER_H = 4 * U + 75
 COLOURS = {"GUI": "#ffc078", "META": "#a5d8ff", "SYMB": "#b2f2bb"}
@@ -33,10 +33,9 @@ def main():
         top = EDGE + n * LAYER_H
         out.append(f'<text x="{EDGE}" y="{top + 18}" font-size="22"><tspan font-weight="bold">{layer["name"]}</tspan>'
                    f'<tspan dx="14" font-size="17">{escape(layer["note"])}</tspan></text>')
-        for r, row in enumerate([*layer["rows"], layer["thumbs"]]):
-            assert len(row) == 2 * (THUMBS if r == 3 else COLS), (layer["name"], r)
-            for c, label in enumerate(row):
-                col = c + COLS - THUMBS if r == 3 else c
+        for r, row in enumerate(layer["rows"]):
+            assert len(row) == 2 * COLS, (layer["name"], r)
+            for col, label in enumerate(row):
                 x = EDGE + col * U + (GAP if col >= COLS else 0)
                 out.append(key(x, top + 32 + r * U, label))
     out.append("</svg>")

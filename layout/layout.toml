@@ -17,7 +17,8 @@ gap = 1.0
 # rows count down from the top. Fractions such as 4.5 are allowed.
 # The right half is the mirror image of the left, so each position is set once.
 #
-# 48 keys in total (not yet confirmed): 7 columns x 3 rows plus 3 thumb keys per half.
+# 56 keys in total (decided): 7 columns x 4 rows per half, the same grid as the
+# Ergo42. The thumbs rest on the innermost keys of the bottom row.
 keys = [
   [0, 0, "Esc",   "Bksp"],
   [1, 0, "Tab",   "["],
@@ -36,15 +37,17 @@ keys = [
   [6, 1, "G",     "H"],
 
   [0, 2, "SYMB",  "Shift"],
-  [1, 2, "Shift", "="],
+  [1, 2, "Shift", "↑"],
   [2, 2, "Z",     "/"],
   [3, 2, "X",     "."],
   [4, 2, "C",     ","],
   [5, 2, "V",     "M"],
   [6, 2, "B",     "N"],
 
-  # Thumb keys. GUESS: on the same grid, under the three columns nearest the
-  # centre, all the same size as the other keys.
+  [0, 3, "GUI",   "→"],
+  [1, 3, "Ctrl",  "↓"],
+  [2, 3, "`",     "←"],
+  [3, 3, "\\",    "="],
   [4, 3, "Alt",   "-"],
   [5, 3, "META",  "'"],
   [6, 3, "Space", "GUI"],

@@ -1,4 +1,5 @@
-# Draft keymap, based on the Ergo42 default keymap. Not yet confirmed.
+# Draft keymap, based on the Ergo42 default keymap. The key count (56) is
+# decided; what each key does is still a proposal.
 # Edit this file, then run:  python3 layout/draw_keymap.py
 #
 # Each row lists the left half, then the right half, from left to right.
@@ -6,30 +7,30 @@
 
 [[layer]]
 name = "BASE"
-note = "GUI（メタ）は右手親指のホーム位置"
+note = "GUI（メタ）は右手親指のホーム位置と左下"
 rows = [
-  ["Esc",  "Tab",   "Q", "W", "E", "R", "T",    "Y", "U", "I", "O", "P", "[", "Bksp"],
-  ["Del",  "Ctrl",  "A", "S", "D", "F", "G",    "H", "J", "K", "L", ";", "]", "Enter"],
-  ["SYMB", "Shift", "Z", "X", "C", "V", "B",    "N", "M", ",", ".", "/", "=", "Shift"],
+  ["Esc",  "Tab",   "Q", "W",  "E",   "R",    "T",        "Y",   "U", "I", "O", "P", "[", "Bksp"],
+  ["Del",  "Ctrl",  "A", "S",  "D",   "F",    "G",        "H",   "J", "K", "L", ";", "]", "Enter"],
+  ["SYMB", "Shift", "Z", "X",  "C",   "V",    "B",        "N",   "M", ",", ".", "/", "↑", "Shift"],
+  ["GUI",  "Ctrl",  "`", "\\", "Alt", "META", "Space",    "GUI", "'", "-", "=", "←", "↓", "→"],
 ]
-thumbs = ["Alt", "META", "Space",    "GUI", "'", "-"]
 
 [[layer]]
 name = "META"
 note = "左親指で押している間：数字・矢印・F キー"
 rows = [
-  ["(Esc)",  "1",       "2",  "3",     "4",    "5",   "[",      "]",  "6",  "7",  "8",  "9",   "0", "(Bksp)"],
-  ["(Del)",  "(Ctrl)",  "",   "無変換", "変換", "F11", "F12",    "←",  "↓",  "↑",  "→",  "",    "",  "(Enter)"],
-  ["(SYMB)", "(Shift)", "F1", "F2",    "F3",   "F4",  "F5",     "F6", "F7", "F8", "F9", "F10", "",  "(Shift)"],
+  ["(Esc)",  "1",       "2",   "3",     "4",     "5",    "[",          "]",     "6",   "7",   "8",   "9",   "0",   "(Bksp)"],
+  ["(Del)",  "(Ctrl)",  "",    "無変換", "変換",  "F11",  "F12",        "←",     "↓",   "↑",   "→",   "",    "",    "(Enter)"],
+  ["(SYMB)", "(Shift)", "F1",  "F2",    "F3",    "F4",   "F5",         "F6",    "F7",  "F8",  "F9",  "F10", "(↑)", "(Shift)"],
+  ["(GUI)",  "(Ctrl)",  "(`)", "(\\)",  "(Alt)", "META", "(Space)",    "(GUI)", "(')", "(-)", "(=)", "(←)", "(↓)", "(→)"],
 ]
-thumbs = ["(Alt)", "META", "(Space)",    "(GUI)", "(')", "(-)"]
 
 [[layer]]
 name = "SYMB"
 note = "左小指で押している間：記号"
 rows = [
-  ["(Esc)", "!",       "@", "#",  "$", "%", "[",    "]", "^", "&", "*", "(", ")", "(Bksp)"],
-  ["(Del)", "(Ctrl)",  "`", "\\", "",  "",  "(",    ")", "",  "",  "",  "",  "",  "(Enter)"],
-  ["SYMB",  "(Shift)", "~", "|",  "",  "",  "{",    "}", "",  "",  "",  "",  "",  "(Shift)"],
+  ["(Esc)", "!",       "@",   "#",    "$",     "%",      "[",          "]",     "^",   "&",   "*",   "(",   ")",   "(Bksp)"],
+  ["(Del)", "(Ctrl)",  "",    "",     "",      "",       "(",          ")",     "",    "",    "",    "",    "",    "(Enter)"],
+  ["SYMB",  "(Shift)", "",    "",     "",      "",       "{",          "}",     "",    "",    "",    "",    "(↑)", "(Shift)"],
+  ["(GUI)", "(Ctrl)",  "(`)", "(\\)", "(Alt)", "(META)", "(Space)",    "(GUI)", "(')", "(-)", "(=)", "(←)", "(↓)", "(→)"],
 ]
-thumbs = ["(Alt)", "(META)", "(Space)",    "(GUI)", "(')", "(-)"]
